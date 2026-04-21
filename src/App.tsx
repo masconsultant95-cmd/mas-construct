@@ -18,8 +18,6 @@ import ResetPassword from "@/pages/admin/ResetPassword";
 import NoAccess from "@/pages/admin/NoAccess";
 import AdminLayout from "@/pages/admin/AdminLayout";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
-import AdminPlaceholder from "@/pages/admin/AdminPlaceholder";
-
 import PagesList from "@/pages/admin/modules/pages/PagesList";
 import PageEdit from "@/pages/admin/modules/pages/PageEdit";
 import ProjectsList from "@/pages/admin/modules/projects/ProjectsList";
