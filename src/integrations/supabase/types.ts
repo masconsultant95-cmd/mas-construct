@@ -14,16 +14,845 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      blog_categories: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          slug: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          slug?: string
+        }
+        Relationships: []
+      }
+      clients: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          logo: string | null
+          name: string
+          sort_order: number
+          year: number | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          logo?: string | null
+          name: string
+          sort_order?: number
+          year?: number | null
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          logo?: string | null
+          name?: string
+          sort_order?: number
+          year?: number | null
+        }
+        Relationships: []
+      }
+      comments: {
+        Row: {
+          body: string
+          created_at: string
+          email: string
+          id: string
+          name: string
+          post_id: string
+          status: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          post_id: string
+          status?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          post_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comments_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          is_read: boolean
+          message: string
+          name: string
+          phone: string | null
+          subject: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          is_read?: boolean
+          message: string
+          name: string
+          phone?: string | null
+          subject?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          is_read?: boolean
+          message?: string
+          name?: string
+          phone?: string | null
+          subject?: string | null
+        }
+        Relationships: []
+      }
+      countries: {
+        Row: {
+          code: string | null
+          id: string
+          lat: number | null
+          lng: number | null
+          name: string
+          projects_count: number
+        }
+        Insert: {
+          code?: string | null
+          id?: string
+          lat?: number | null
+          lng?: number | null
+          name: string
+          projects_count?: number
+        }
+        Update: {
+          code?: string | null
+          id?: string
+          lat?: number | null
+          lng?: number | null
+          name?: string
+          projects_count?: number
+        }
+        Relationships: []
+      }
+      departments: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          slug: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          slug?: string
+        }
+        Relationships: []
+      }
+      job_applications: {
+        Row: {
+          cover_letter: string | null
+          created_at: string
+          cv_url: string | null
+          email: string
+          id: string
+          job_id: string
+          linkedin: string | null
+          name: string
+          phone: string | null
+          status: string
+        }
+        Insert: {
+          cover_letter?: string | null
+          created_at?: string
+          cv_url?: string | null
+          email: string
+          id?: string
+          job_id: string
+          linkedin?: string | null
+          name: string
+          phone?: string | null
+          status?: string
+        }
+        Update: {
+          cover_letter?: string | null
+          created_at?: string
+          cv_url?: string | null
+          email?: string
+          id?: string
+          job_id?: string
+          linkedin?: string | null
+          name?: string
+          phone?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_applications_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      jobs: {
+        Row: {
+          benefits: string | null
+          closing_at: string | null
+          created_at: string
+          department_id: string | null
+          description: string | null
+          id: string
+          is_open: boolean
+          location: string | null
+          posted_at: string
+          requirements: string | null
+          slug: string
+          title: string
+          type: string | null
+          updated_at: string
+        }
+        Insert: {
+          benefits?: string | null
+          closing_at?: string | null
+          created_at?: string
+          department_id?: string | null
+          description?: string | null
+          id?: string
+          is_open?: boolean
+          location?: string | null
+          posted_at?: string
+          requirements?: string | null
+          slug: string
+          title: string
+          type?: string | null
+          updated_at?: string
+        }
+        Update: {
+          benefits?: string | null
+          closing_at?: string | null
+          created_at?: string
+          department_id?: string | null
+          description?: string | null
+          id?: string
+          is_open?: boolean
+          location?: string | null
+          posted_at?: string
+          requirements?: string | null
+          slug?: string
+          title?: string
+          type?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "jobs_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      media: {
+        Row: {
+          alt: string | null
+          created_at: string
+          height: number | null
+          id: string
+          path: string
+          size: number | null
+          type: string | null
+          uploaded_by: string | null
+          url: string
+          width: number | null
+        }
+        Insert: {
+          alt?: string | null
+          created_at?: string
+          height?: number | null
+          id?: string
+          path: string
+          size?: number | null
+          type?: string | null
+          uploaded_by?: string | null
+          url: string
+          width?: number | null
+        }
+        Update: {
+          alt?: string | null
+          created_at?: string
+          height?: number | null
+          id?: string
+          path?: string
+          size?: number | null
+          type?: string | null
+          uploaded_by?: string | null
+          url?: string
+          width?: number | null
+        }
+        Relationships: []
+      }
+      menus: {
+        Row: {
+          id: string
+          items_json: Json
+          location: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          items_json?: Json
+          location: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          items_json?: Json
+          location?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      newsletter_subs: {
+        Row: {
+          confirmed: boolean
+          created_at: string
+          email: string
+          id: string
+        }
+        Insert: {
+          confirmed?: boolean
+          created_at?: string
+          email: string
+          id?: string
+        }
+        Update: {
+          confirmed?: boolean
+          created_at?: string
+          email?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      pages: {
+        Row: {
+          hero_image: string | null
+          id: string
+          sections_json: Json
+          seo_json: Json
+          slug: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          hero_image?: string | null
+          id?: string
+          sections_json?: Json
+          seo_json?: Json
+          slug: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          hero_image?: string | null
+          id?: string
+          sections_json?: Json
+          seo_json?: Json
+          slug?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      post_tags: {
+        Row: {
+          post_id: string
+          tag_id: string
+        }
+        Insert: {
+          post_id: string
+          tag_id: string
+        }
+        Update: {
+          post_id?: string
+          tag_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_tags_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "post_tags_tag_id_fkey"
+            columns: ["tag_id"]
+            isOneToOne: false
+            referencedRelation: "tags"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      posts: {
+        Row: {
+          author_id: string | null
+          body: string | null
+          category_id: string | null
+          created_at: string
+          excerpt: string | null
+          featured_image: string | null
+          id: string
+          is_published: boolean
+          published_at: string | null
+          seo_json: Json
+          slug: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          author_id?: string | null
+          body?: string | null
+          category_id?: string | null
+          created_at?: string
+          excerpt?: string | null
+          featured_image?: string | null
+          id?: string
+          is_published?: boolean
+          published_at?: string | null
+          seo_json?: Json
+          slug: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          author_id?: string | null
+          body?: string | null
+          category_id?: string | null
+          created_at?: string
+          excerpt?: string | null
+          featured_image?: string | null
+          id?: string
+          is_published?: boolean
+          published_at?: string | null
+          seo_json?: Json
+          slug?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "posts_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "blog_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          full_name: string | null
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          full_name?: string | null
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      project_categories: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          image: string | null
+          name: string
+          slug: string
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          image?: string | null
+          name: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          image?: string | null
+          name?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      projects: {
+        Row: {
+          body: string | null
+          category_id: string | null
+          client: string | null
+          cover_image: string | null
+          created_at: string
+          gallery_json: Json
+          id: string
+          is_featured: boolean
+          is_published: boolean
+          location: string | null
+          scope: string | null
+          seo_json: Json
+          services: string | null
+          slug: string
+          sort_order: number
+          status: string | null
+          title: string
+          updated_at: string
+          year: number | null
+        }
+        Insert: {
+          body?: string | null
+          category_id?: string | null
+          client?: string | null
+          cover_image?: string | null
+          created_at?: string
+          gallery_json?: Json
+          id?: string
+          is_featured?: boolean
+          is_published?: boolean
+          location?: string | null
+          scope?: string | null
+          seo_json?: Json
+          services?: string | null
+          slug: string
+          sort_order?: number
+          status?: string | null
+          title: string
+          updated_at?: string
+          year?: number | null
+        }
+        Update: {
+          body?: string | null
+          category_id?: string | null
+          client?: string | null
+          cover_image?: string | null
+          created_at?: string
+          gallery_json?: Json
+          id?: string
+          is_featured?: boolean
+          is_published?: boolean
+          location?: string | null
+          scope?: string | null
+          seo_json?: Json
+          services?: string | null
+          slug?: string
+          sort_order?: number
+          status?: string | null
+          title?: string
+          updated_at?: string
+          year?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "projects_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "project_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      services: {
+        Row: {
+          body: string | null
+          created_at: string
+          icon: string | null
+          id: string
+          image: string | null
+          is_featured: boolean
+          is_published: boolean
+          number: string | null
+          seo_json: Json
+          short_desc: string | null
+          slug: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          icon?: string | null
+          id?: string
+          image?: string | null
+          is_featured?: boolean
+          is_published?: boolean
+          number?: string | null
+          seo_json?: Json
+          short_desc?: string | null
+          slug: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          icon?: string | null
+          id?: string
+          image?: string | null
+          is_featured?: boolean
+          is_published?: boolean
+          number?: string | null
+          seo_json?: Json
+          short_desc?: string | null
+          slug?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          brand_json: Json
+          contact_json: Json
+          favicon_url: string | null
+          id: number
+          integrations_json: Json
+          logo_url: string | null
+          seo_json: Json
+          social_json: Json
+          toggles_json: Json
+          updated_at: string
+        }
+        Insert: {
+          brand_json?: Json
+          contact_json?: Json
+          favicon_url?: string | null
+          id?: number
+          integrations_json?: Json
+          logo_url?: string | null
+          seo_json?: Json
+          social_json?: Json
+          toggles_json?: Json
+          updated_at?: string
+        }
+        Update: {
+          brand_json?: Json
+          contact_json?: Json
+          favicon_url?: string | null
+          id?: number
+          integrations_json?: Json
+          logo_url?: string | null
+          seo_json?: Json
+          social_json?: Json
+          toggles_json?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      stats: {
+        Row: {
+          icon: string | null
+          id: string
+          key: string
+          label: string
+          sort_order: number
+          suffix: string | null
+          value: number
+        }
+        Insert: {
+          icon?: string | null
+          id?: string
+          key: string
+          label: string
+          sort_order?: number
+          suffix?: string | null
+          value?: number
+        }
+        Update: {
+          icon?: string | null
+          id?: string
+          key?: string
+          label?: string
+          sort_order?: number
+          suffix?: string | null
+          value?: number
+        }
+        Relationships: []
+      }
+      tags: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          slug: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          slug?: string
+        }
+        Relationships: []
+      }
+      team_members: {
+        Row: {
+          bio: string | null
+          created_at: string
+          id: string
+          name: string
+          photo: string | null
+          position: string | null
+          social_json: Json
+          sort_order: number
+        }
+        Insert: {
+          bio?: string | null
+          created_at?: string
+          id?: string
+          name: string
+          photo?: string | null
+          position?: string | null
+          social_json?: Json
+          sort_order?: number
+        }
+        Update: {
+          bio?: string | null
+          created_at?: string
+          id?: string
+          name?: string
+          photo?: string | null
+          position?: string | null
+          social_json?: Json
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      timeline_events: {
+        Row: {
+          description: string | null
+          icon: string | null
+          id: string
+          sort_order: number
+          title: string
+          year: number
+        }
+        Insert: {
+          description?: string | null
+          icon?: string | null
+          id?: string
+          sort_order?: number
+          title: string
+          year: number
+        }
+        Update: {
+          description?: string | null
+          icon?: string | null
+          id?: string
+          sort_order?: number
+          title?: string
+          year?: number
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_staff: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "editor" | "author"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +979,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "editor", "author"],
+    },
   },
 } as const
