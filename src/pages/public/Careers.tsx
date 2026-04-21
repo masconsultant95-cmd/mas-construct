@@ -43,7 +43,7 @@ export default function Careers() {
                 <div key={dept}>
                   <h2 className="text-2xl font-extrabold mb-6 pb-3 border-b border-border">{dept}</h2>
                   <ul className="divide-y divide-border">
-                    {items.map((j: any) => (
+                    {(items as any[]).map((j: any) => (
                       <li key={j.id}>
                         <Link to={`/careers/${j.slug}`} className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 py-6 group hover:bg-muted px-4 -mx-4 transition-colors">
                           <div>
