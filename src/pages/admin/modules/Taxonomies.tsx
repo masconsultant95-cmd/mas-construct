@@ -53,7 +53,7 @@ function TaxonomyTable({ table, label }: { table: T; label: string }) {
     setLoading(true);
     const { data, error } = await supabase.from(table as any).select("id,name,slug").order("name");
     if (error) toast.error(error.message);
-    setRows((data ?? []) as Row[]);
+    setRows(((data ?? []) as unknown) as Row[]);
     setLoading(false);
   };
   useEffect(() => { load(); /* eslint-disable-next-line */ }, [table]);
