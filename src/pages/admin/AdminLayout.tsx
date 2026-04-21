@@ -80,8 +80,8 @@ export default function AdminLayout() {
           </div>
         </div>
       </aside>
-      <main className="flex-1 overflow-x-hidden">
-        <div className="p-6 md:p-8 max-w-6xl"><Outlet /></div>
+      <main className="flex-1 overflow-x-hidden min-w-0">
+        <div className="p-6 md:p-8 max-w-7xl mx-auto"><Outlet /></div>
       </main>
     </div>
   );

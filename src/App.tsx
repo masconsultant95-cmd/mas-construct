@@ -18,7 +18,29 @@ import ResetPassword from "@/pages/admin/ResetPassword";
 import NoAccess from "@/pages/admin/NoAccess";
 import AdminLayout from "@/pages/admin/AdminLayout";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
-import AdminPlaceholder from "@/pages/admin/AdminPlaceholder";
+import PagesList from "@/pages/admin/modules/pages/PagesList";
+import PageEdit from "@/pages/admin/modules/pages/PageEdit";
+import ProjectsList from "@/pages/admin/modules/projects/ProjectsList";
+import ProjectEdit from "@/pages/admin/modules/projects/ProjectEdit";
+import ServicesList from "@/pages/admin/modules/services/ServicesList";
+import ServiceEdit from "@/pages/admin/modules/services/ServiceEdit";
+import PostsList from "@/pages/admin/modules/posts/PostsList";
+import PostEdit from "@/pages/admin/modules/posts/PostEdit";
+import JobsList from "@/pages/admin/modules/jobs/JobsList";
+import JobEdit from "@/pages/admin/modules/jobs/JobEdit";
+import Taxonomies from "@/pages/admin/modules/Taxonomies";
+import Team from "@/pages/admin/modules/Team";
+import Clients from "@/pages/admin/modules/Clients";
+import Timeline from "@/pages/admin/modules/Timeline";
+import Stats from "@/pages/admin/modules/Stats";
+import Countries from "@/pages/admin/modules/Countries";
+import ContactMessages from "@/pages/admin/modules/ContactMessages";
+import JobApplications from "@/pages/admin/modules/JobApplications";
+import Comments from "@/pages/admin/modules/Comments";
+import Newsletter from "@/pages/admin/modules/Newsletter";
+import MediaLibrary from "@/pages/admin/modules/MediaLibrary";
+import UsersRoles from "@/pages/admin/modules/UsersRoles";
+import Settings from "@/pages/admin/modules/Settings";
 
 const queryClient = new QueryClient();
 
@@ -57,24 +79,29 @@ const App = () => (
             {/* ADMIN */}
             <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
               <Route index element={<AdminDashboard />} />
-              <Route path="pages" element={<AdminPlaceholder title="Pages" />} />
-              <Route path="projects" element={<AdminPlaceholder title="Projects" />} />
-              <Route path="services" element={<AdminPlaceholder title="Services" />} />
-              <Route path="posts" element={<AdminPlaceholder title="Blog Posts" />} />
-              <Route path="jobs" element={<AdminPlaceholder title="Jobs" />} />
-              <Route path="taxonomies" element={<AdminPlaceholder title="Taxonomies" />} />
-              <Route path="team" element={<AdminPlaceholder title="Team" />} />
-              <Route path="clients" element={<AdminPlaceholder title="Clients & Awards" />} />
-              <Route path="timeline" element={<AdminPlaceholder title="Timeline" />} />
-              <Route path="stats" element={<AdminPlaceholder title="Stats" />} />
-              <Route path="countries" element={<AdminPlaceholder title="Countries" />} />
-              <Route path="messages" element={<AdminPlaceholder title="Contact Messages" />} />
-              <Route path="applications" element={<AdminPlaceholder title="Job Applications" />} />
-              <Route path="comments" element={<AdminPlaceholder title="Blog Comments" />} />
-              <Route path="newsletter" element={<AdminPlaceholder title="Newsletter Subscribers" />} />
-              <Route path="media" element={<AdminPlaceholder title="Media Library" />} />
-              <Route path="users" element={<ProtectedRoute requireAdmin><AdminPlaceholder title="Users & Roles" /></ProtectedRoute>} />
-              <Route path="settings" element={<ProtectedRoute requireAdmin><AdminPlaceholder title="Site Settings" /></ProtectedRoute>} />
+              <Route path="pages" element={<PagesList />} />
+              <Route path="pages/:id" element={<PageEdit />} />
+              <Route path="projects" element={<ProjectsList />} />
+              <Route path="projects/:id" element={<ProjectEdit />} />
+              <Route path="services" element={<ServicesList />} />
+              <Route path="services/:id" element={<ServiceEdit />} />
+              <Route path="posts" element={<PostsList />} />
+              <Route path="posts/:id" element={<PostEdit />} />
+              <Route path="jobs" element={<JobsList />} />
+              <Route path="jobs/:id" element={<JobEdit />} />
+              <Route path="taxonomies" element={<Taxonomies />} />
+              <Route path="team" element={<Team />} />
+              <Route path="clients" element={<Clients />} />
+              <Route path="timeline" element={<Timeline />} />
+              <Route path="stats" element={<Stats />} />
+              <Route path="countries" element={<Countries />} />
+              <Route path="messages" element={<ContactMessages />} />
+              <Route path="applications" element={<JobApplications />} />
+              <Route path="comments" element={<Comments />} />
+              <Route path="newsletter" element={<Newsletter />} />
+              <Route path="media" element={<MediaLibrary />} />
+              <Route path="users" element={<ProtectedRoute requireAdmin><UsersRoles /></ProtectedRoute>} />
+              <Route path="settings" element={<ProtectedRoute requireAdmin><Settings /></ProtectedRoute>} />
             </Route>
 
             <Route path="*" element={<NotFound />} />
