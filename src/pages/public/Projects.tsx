@@ -1,0 +1,88 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+import { PageHeader } from "@/components/site/PageHeader";
+import { Skeleton } from "@/components/ui/skeleton";
+import hero1 from "@/assets/hero-1.jpg";
+import { cn } from "@/lib/utils";
+
+export default function Projects() {
+  const [params, setParams] = useSearchParams();
+  const activeCategory = params.get("category") || "all";
+  const [projects, setProjects] = useState<any[] | null>(null);
+  const [categories, setCategories] = useState<any[]>([]);
+
+  useEffect(() => {
+    (async () => {
+      const [{ data: p }, { data: c }] = await Promise.all([
+        supabase.from("projects").select("*, project_categories(name,slug)").eq("is_published", true).order("sort_order"),
+        supabase.from("project_categories").select("*").order("sort_order"),
+      ]);
+      setProjects(p || []);
+      setCategories(c || []);
+    })();
+  }, []);
+
+  const filtered = useMemo(() => {
+    if (!projects) return null;
+    if (activeCategory === "all") return projects;
+    return projects.filter((p) => p.project_categories?.slug === activeCategory);
+  }, [projects, activeCategory]);
+
+  return (
+    <>
+      <PageHeader eyebrow="Portfolio" title="Selected projects." subtitle="Two decades of mega-projects across pharmaceutical, industrial, logistics and commercial sectors." image={hero1} />
+
+      <section className="section-padding">
+        <div className="container-page">
+          {/* Filters */}
+          <div className="flex flex-wrap gap-2 mb-10">
+            <button
+              onClick={() => setParams({})}
+              className={cn("px-4 py-2 text-sm font-semibold transition-colors border", activeCategory === "all" ? "bg-foreground text-background border-foreground" : "bg-background border-border hover:border-foreground")}
+            >
+              All Projects
+            </button>
+            {categories.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => setParams({ category: c.slug })}
+                className={cn("px-4 py-2 text-sm font-semibold transition-colors border", activeCategory === c.slug ? "bg-foreground text-background border-foreground" : "bg-background border-border hover:border-foreground")}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
+
+          {filtered === null ? (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[...Array(6)].map((_, i) => <Skeleton key={i} className="aspect-[4/3]" />)}
+            </div>
+          ) : filtered.length === 0 ? (
+            <p className="text-center text-muted-foreground py-12">No projects found in this category.</p>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filtered.map((p) => (
+                <Link key={p.id} to={`/projects/${p.slug}`} className="group block">
+                  <div className="aspect-[4/3] overflow-hidden bg-muted relative">
+                    {p.cover_image ? (
+                      <img src={p.cover_image} alt={p.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    ) : (
+                      <div className="w-full h-full bg-muted flex items-center justify-center text-muted-foreground">No image</div>
+                    )}
+                    <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/20 transition-colors" />
+                  </div>
+                  <div className="mt-4">
+                    {p.project_categories?.name && <p className="text-xs uppercase tracking-widest text-primary font-semibold">{p.project_categories.name}</p>}
+                    <h3 className="mt-1 text-lg font-bold group-hover:text-primary transition-colors">{p.title}</h3>
+                    {p.location && <p className="text-sm text-muted-foreground mt-1">{p.location}{p.year ? ` · ${p.year}` : ""}</p>}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    </>
+  );
+}

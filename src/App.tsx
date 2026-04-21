@@ -8,7 +8,17 @@ import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 
 import SiteLayout from "@/components/layout/SiteLayout";
 import Home from "@/pages/public/Home";
-import StubPage from "@/pages/public/StubPage";
+import About from "@/pages/public/About";
+import Services from "@/pages/public/Services";
+import ServiceDetail from "@/pages/public/ServiceDetail";
+import Projects from "@/pages/public/Projects";
+import ProjectDetail from "@/pages/public/ProjectDetail";
+import Blog from "@/pages/public/Blog";
+import BlogPost from "@/pages/public/BlogPost";
+import Careers from "@/pages/public/Careers";
+import JobDetail from "@/pages/public/JobDetail";
+import Contact from "@/pages/public/Contact";
+import CmsPage from "@/pages/public/CmsPage";
 import NotFound from "@/pages/NotFound";
 
 import AdminLogin from "@/pages/admin/AdminLogin";
@@ -55,18 +65,18 @@ const App = () => (
             {/* PUBLIC */}
             <Route element={<SiteLayout />}>
               <Route path="/" element={<Home />} />
-              <Route path="/about" element={<StubPage title="About Us" eyebrow="Our Story" />} />
-              <Route path="/services" element={<StubPage title="Our Services" eyebrow="What We Do" />} />
-              <Route path="/services/:slug" element={<StubPage title="Service Detail" />} />
-              <Route path="/projects" element={<StubPage title="Our Projects" eyebrow="Portfolio" />} />
-              <Route path="/projects/:slug" element={<StubPage title="Project Detail" />} />
-              <Route path="/careers" element={<StubPage title="Careers" eyebrow="Join Us" />} />
-              <Route path="/careers/:slug" element={<StubPage title="Job Opening" />} />
-              <Route path="/blog" element={<StubPage title="Blog" eyebrow="Insights" />} />
-              <Route path="/blog/:slug" element={<StubPage title="Article" />} />
-              <Route path="/contact" element={<StubPage title="Contact Us" eyebrow="Get in Touch" />} />
-              <Route path="/privacy-policy" element={<StubPage title="Privacy Policy" />} />
-              <Route path="/terms" element={<StubPage title="Terms of Service" />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/services/:slug" element={<ServiceDetail />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/projects/:slug" element={<ProjectDetail />} />
+              <Route path="/careers" element={<Careers />} />
+              <Route path="/careers/:slug" element={<JobDetail />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:slug" element={<BlogPost />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/privacy-policy" element={<CmsPage slug="privacy-policy" fallbackTitle="Privacy Policy" />} />
+              <Route path="/terms" element={<CmsPage slug="terms" fallbackTitle="Terms of Service" />} />
             </Route>
 
             {/* AUTH */}

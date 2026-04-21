@@ -7,6 +7,7 @@ import hero1 from "@/assets/hero-1.jpg";
 import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { supabase } from "@/integrations/supabase/client";
 
 const SLIDES = [
   { img: hero1, eyebrow: "Engineering Excellence", title: "Building the Industrial Future", sub: "Two decades delivering pharmaceutical, industrial and logistics mega-projects across the Middle East and Africa." },
@@ -14,7 +15,7 @@ const SLIDES = [
   { img: hero3, eyebrow: "Logistics & Warehousing", title: "Scale That Moves Industries", sub: "Aerial-view-grade infrastructure designed for tomorrow's supply chains." },
 ];
 
-const SERVICES = [
+const FALLBACK_SERVICES = [
   { n: "01", t: "Design & Engineering", d: "Architectural, structural, MEP and process design across all industrial sectors." },
   { n: "02", t: "Management Services", d: "Project, cost, contract and risk management at every stage of delivery." },
   { n: "03", t: "Construction & Supervision", d: "On-site supervision and quality assurance from groundbreaking to handover." },
@@ -29,7 +30,7 @@ const EXPERTISE = [
   { t: "Malls & Retail", icon: ShoppingBag, slug: "retail" },
 ];
 
-const STATS = [
+const FALLBACK_STATS = [
   { v: 150, s: "+", l: "Clients Served" },
   { v: 200, s: "+", l: "Projects Delivered" },
   { v: 25,  s: "",  l: "Years of Experience" },
@@ -38,10 +39,34 @@ const STATS = [
 
 export default function Home() {
   const [idx, setIdx] = useState(0);
+  const [services, setServices] = useState<any[]>([]);
+  const [stats, setStats] = useState<any[]>([]);
+  const [projects, setProjects] = useState<any[]>([]);
+
   useEffect(() => {
     const t = setInterval(() => setIdx((i) => (i + 1) % SLIDES.length), 6000);
     return () => clearInterval(t);
   }, []);
+
+  useEffect(() => {
+    (async () => {
+      const [s, st, pr] = await Promise.all([
+        supabase.from("services").select("id,slug,title,short_desc,number").eq("is_published", true).order("sort_order").limit(4),
+        supabase.from("stats").select("*").order("sort_order"),
+        supabase.from("projects").select("id,slug,title,cover_image,location,year,project_categories(name)").eq("is_published", true).eq("is_featured", true).order("sort_order").limit(6),
+      ]);
+      setServices(s.data || []);
+      setStats(st.data || []);
+      setProjects(pr.data || []);
+    })();
+  }, []);
+
+  const liveServices = services.length > 0
+    ? services.map((s, i) => ({ slug: s.slug, n: s.number || String(i + 1).padStart(2, "0"), t: s.title, d: s.short_desc || "" }))
+    : FALLBACK_SERVICES.map((s) => ({ slug: null, ...s }));
+  const liveStats = stats.length > 0
+    ? stats.map((s) => ({ v: s.value, s: s.suffix || "", l: s.label }))
+    : FALLBACK_STATS;
 
   return (
     <>
@@ -106,15 +131,20 @@ export default function Home() {
             </div>
           </div>
           <div className="grid sm:grid-cols-2 gap-px bg-border">
-            {SERVICES.map((s) => (
-              <motion.div key={s.n}
-                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-                className="bg-background p-8 md:p-10 hover:bg-foreground hover:text-background transition-colors duration-300 group">
-                <p className="text-primary font-bold text-lg">{s.n}.</p>
-                <h3 className="text-xl md:text-2xl font-bold mt-3">{s.t}</h3>
-                <p className="mt-3 text-muted-foreground group-hover:text-background/70 leading-relaxed">{s.d}</p>
-              </motion.div>
-            ))}
+            {liveServices.map((s) => {
+              const Wrap: any = s.slug ? Link : "div";
+              const props = s.slug ? { to: `/services/${s.slug}` } : {};
+              return (
+                <motion.div key={s.t}
+                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+                  <Wrap {...props} className="block bg-background p-8 md:p-10 hover:bg-foreground hover:text-background transition-colors duration-300 group h-full">
+                    <p className="text-primary font-bold text-lg">{s.n}.</p>
+                    <h3 className="text-xl md:text-2xl font-bold mt-3">{s.t}</h3>
+                    {s.d && <p className="mt-3 text-muted-foreground group-hover:text-background/70 leading-relaxed">{s.d}</p>}
+                  </Wrap>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -148,7 +178,7 @@ export default function Home() {
           <p className="text-white/70 md:self-end">Across the Middle East, Gulf and Africa, MAS has delivered mega-projects that shape industries — from vaccine cities to logistics hubs.</p>
         </div>
         <div className="container-page grid grid-cols-2 md:grid-cols-4 gap-8">
-          {STATS.map((s) => (
+          {liveStats.map((s) => (
             <div key={s.l}>
               <p className="text-5xl md:text-6xl font-extrabold text-primary">{s.v}{s.s}</p>
               <p className="mt-2 text-white/70 text-sm uppercase tracking-widest">{s.l}</p>
@@ -156,6 +186,38 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* FEATURED PROJECTS */}
+      {projects.length > 0 && (
+        <section className="section-padding bg-muted">
+          <div className="container-page">
+            <div className="grid md:grid-cols-2 gap-8 mb-12">
+              <div>
+                <p className="eyebrow mb-3">Featured Work</p>
+                <h2 className="section-title">Recent projects.</h2>
+              </div>
+              <div className="flex md:items-end md:justify-end">
+                <Button asChild variant="default"><Link to="/projects">All Projects <ArrowRight size={16} className="ml-1"/></Link></Button>
+              </div>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.map((p) => (
+                <Link key={p.id} to={`/projects/${p.slug}`} className="group block">
+                  <div className="aspect-[4/3] overflow-hidden bg-background">
+                    {p.cover_image && <img src={p.cover_image} alt={p.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />}
+                  </div>
+                  <div className="mt-4">
+                    {p.project_categories?.name && <p className="text-xs uppercase tracking-widest text-primary font-semibold">{p.project_categories.name}</p>}
+                    <h3 className="mt-1 text-lg font-bold group-hover:text-primary">{p.title}</h3>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* CTA BANNER */}
 
       {/* CTA BANNER */}
       <section className="relative py-24 md:py-32 dark-section overflow-hidden">
