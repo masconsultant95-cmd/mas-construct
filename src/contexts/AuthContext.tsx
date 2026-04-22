@@ -26,7 +26,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const loadRoles = async (uid: string) => {
-    const { data } = await supabase.from("user_roles").select("role").eq("user_id", uid);
+    const { data, error } = await supabase.from("user_roles").select("role").eq("user_id", uid);
+    if (error) console.error("[Auth] loadRoles error", error);
     setRoles((data?.map((r) => r.role) as Role[]) ?? []);
   };
 
@@ -35,21 +36,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(s);
       setUser(s?.user ?? null);
       if (s?.user) {
-        setTimeout(() => loadRoles(s.user.id), 0);
+        setTimeout(async () => {
+          await loadRoles(s.user.id);
+          setLoading(false);
+        }, 0);
       } else {
         setRoles([]);
+        setLoading(false);
       }
     });
-    supabase.auth.getSession().then(({ data: { session: s } }) => {
+    supabase.auth.getSession().then(async ({ data: { session: s } }) => {
       setSession(s);
       setUser(s?.user ?? null);
-      if (s?.user) loadRoles(s.user.id);
+      if (s?.user) {
+        await loadRoles(s.user.id);
+      }
       setLoading(false);
     });
     return () => sub.subscription.unsubscribe();
   }, []);
-
-  const [rolesLoaded, setRolesLoaded] = useState(false);
 
   const value: AuthCtx = {
     user,
