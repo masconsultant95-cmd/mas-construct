@@ -49,6 +49,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => sub.subscription.unsubscribe();
   }, []);
 
+  const [rolesLoaded, setRolesLoaded] = useState(false);
+
   const value: AuthCtx = {
     user,
     session,
