@@ -1,9 +1,18 @@
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 
 export default function NoAccess() {
-  const { signOut, user } = useAuth();
+  const { signOut, user, loading, isStaff } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!loading && isStaff) {
+      navigate("/admin", { replace: true });
+    }
+  }, [isStaff, loading, navigate]);
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted px-4">
       <div className="max-w-md text-center">
