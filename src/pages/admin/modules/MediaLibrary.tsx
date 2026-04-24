@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { uploadToCloudinary, deleteFromCloudinary } from "@/lib/cloudinary";
 import { AdminPageHeader } from "@/components/admin/PageHeader";
 import { ConfirmDelete } from "@/components/admin/ConfirmDelete";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { Loader2, Upload, Search, Trash2, Pencil, Copy } from "lucide-react";
+import { Loader2, Upload, Search, Trash2, Pencil, Copy, CloudUpload } from "lucide-react";
 import { toast } from "sonner";
 
-type M = { id: string; url: string; path: string; alt: string | null; type: string | null; size: number | null; created_at: string };
+type M = { id: string; url: string; path: string; alt: string | null; type: string | null; size: number | null; created_at: string; cloudinary_public_id: string | null };
 
 export default function MediaLibrary() {
   const [items, setItems] = useState<M[]>([]);
@@ -19,6 +20,7 @@ export default function MediaLibrary() {
   const [edit, setEdit] = useState<M | null>(null);
   const [editAlt, setEditAlt] = useState("");
   const [deleteRow, setDeleteRow] = useState<M | null>(null);
+  const [migrating, setMigrating] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -32,12 +34,17 @@ export default function MediaLibrary() {
     setUploading(true);
     try {
       for (const file of Array.from(files)) {
-        const ext = file.name.split(".").pop();
-        const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-        const { error: upErr } = await supabase.storage.from("public-media").upload(path, file);
-        if (upErr) throw upErr;
-        const { data: { publicUrl } } = supabase.storage.from("public-media").getPublicUrl(path);
-        await supabase.from("media").insert({ path, url: publicUrl, type: file.type, size: file.size, alt: file.name });
+        const result = await uploadToCloudinary(file, "media");
+        await supabase.from("media").insert({
+          path: result.public_id,
+          url: result.secure_url,
+          type: file.type,
+          size: file.size,
+          alt: file.name,
+          width: result.width ?? null,
+          height: result.height ?? null,
+          cloudinary_public_id: result.public_id,
+        });
       }
       toast.success("Uploaded");
       load();
@@ -54,10 +61,27 @@ export default function MediaLibrary() {
 
   const remove = async () => {
     if (!deleteRow) return;
-    await supabase.storage.from("public-media").remove([deleteRow.path]);
+    if (deleteRow.cloudinary_public_id) {
+      try { await deleteFromCloudinary(deleteRow.cloudinary_public_id, "image"); } catch (e: any) { console.warn(e.message); }
+    } else {
+      await supabase.storage.from("public-media").remove([deleteRow.path]);
+    }
     const { error } = await supabase.from("media").delete().eq("id", deleteRow.id);
     if (error) return toast.error(error.message);
     toast.success("Deleted"); setDeleteRow(null); load();
+  };
+
+  const migrate = async () => {
+    if (!confirm("Migrate all existing media and CVs from Lovable Cloud to Cloudinary? This may take a few minutes.")) return;
+    setMigrating(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("cloudinary-migrate", { body: {} });
+      if (error) throw error;
+      toast.success(`Migration done. Media: ${data.media_migrated}/${data.media_total}, CVs: ${data.cv_migrated}/${data.cv_total}`);
+      if (data.errors?.length) console.warn("Migration errors:", data.errors);
+      load();
+    } catch (e: any) { toast.error(e.message); }
+    finally { setMigrating(false); }
   };
 
   const filtered = items.filter((i) => !q || (i.alt ?? "").toLowerCase().includes(q.toLowerCase()) || i.path.includes(q));
@@ -66,13 +90,18 @@ export default function MediaLibrary() {
     <>
       <AdminPageHeader title="Media Library" description={`${items.length} files`}
         actions={
-          <label>
-            <input type="file" accept="image/*" multiple className="hidden"
-              onChange={(e) => { if (e.target.files?.length) upload(e.target.files); e.currentTarget.value = ""; }} />
-            <Button asChild disabled={uploading}>
-              <span className="cursor-pointer">{uploading ? <Loader2 size={14} className="animate-spin"/> : <Upload size={14}/>} Upload</span>
+          <div className="flex gap-2">
+            <Button variant="outline" onClick={migrate} disabled={migrating}>
+              {migrating ? <Loader2 size={14} className="animate-spin"/> : <CloudUpload size={14}/>} Migrate to Cloudinary
             </Button>
-          </label>
+            <label>
+              <input type="file" accept="image/*" multiple className="hidden"
+                onChange={(e) => { if (e.target.files?.length) upload(e.target.files); e.currentTarget.value = ""; }} />
+              <Button asChild disabled={uploading}>
+                <span className="cursor-pointer">{uploading ? <Loader2 size={14} className="animate-spin"/> : <Upload size={14}/>} Upload</span>
+              </Button>
+            </label>
+          </div>
         }
       />
       <div className="relative mb-4 max-w-sm">

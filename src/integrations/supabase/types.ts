@@ -293,6 +293,7 @@ export type Database = {
       media: {
         Row: {
           alt: string | null
+          cloudinary_public_id: string | null
           created_at: string
           height: number | null
           id: string
@@ -305,6 +306,7 @@ export type Database = {
         }
         Insert: {
           alt?: string | null
+          cloudinary_public_id?: string | null
           created_at?: string
           height?: number | null
           id?: string
@@ -317,6 +319,7 @@ export type Database = {
         }
         Update: {
           alt?: string | null
+          cloudinary_public_id?: string | null
           created_at?: string
           height?: number | null
           id?: string
