@@ -20,23 +20,23 @@ Deno.serve(async (req) => {
     const apiSecret = Deno.env.get("CLOUDINARY_API_SECRET");
     if (!cloudName || !apiKey || !apiSecret) throw new Error("Cloudinary env not configured");
 
-    // Authenticate caller is staff
-    const authHeader = req.headers.get("Authorization");
-    if (!authHeader) return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-    const supabase = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-      { global: { headers: { Authorization: authHeader } } }
-    );
-    const { data: userData } = await supabase.auth.getUser();
-    const user = userData?.user;
-    if (!user) return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-    const { data: isStaff } = await supabase.rpc("is_staff", { _user_id: user.id });
-    // Allow non-staff for cvs (public job applicants); require staff for media
     const body = await req.json().catch(() => ({}));
     const kind = body.kind === "cv" ? "cv" : "media";
-    if (kind === "media" && !isStaff) {
-      return new Response(JSON.stringify({ error: "Forbidden" }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+
+    // Media uploads require staff auth; CV uploads are public (job applicants)
+    if (kind === "media") {
+      const authHeader = req.headers.get("Authorization");
+      if (!authHeader) return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      const supabase = createClient(
+        Deno.env.get("SUPABASE_URL")!,
+        Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+        { global: { headers: { Authorization: authHeader } } }
+      );
+      const { data: userData } = await supabase.auth.getUser();
+      const user = userData?.user;
+      if (!user) return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      const { data: isStaff } = await supabase.rpc("is_staff", { _user_id: user.id });
+      if (!isStaff) return new Response(JSON.stringify({ error: "Forbidden" }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
     const folder = kind === "cv" ? "cvs" : "media";
