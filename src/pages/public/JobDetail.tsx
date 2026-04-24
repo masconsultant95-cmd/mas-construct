@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, MapPin, Briefcase, Calendar } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { uploadToCloudinary } from "@/lib/cloudinary";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
@@ -37,11 +38,8 @@ export default function JobDetail() {
           setSubmitting(false);
           return;
         }
-        const ext = file.name.split(".").pop();
-        const path = `${job.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-        const { error: upErr } = await supabase.storage.from("cvs").upload(path, file, { upsert: false });
-        if (upErr) throw upErr;
-        cv_url = path;
+        const result = await uploadToCloudinary(file, "cv");
+        cv_url = result.secure_url;
       }
       const { error } = await supabase.from("job_applications").insert({
         job_id: job.id, name: form.name, email: form.email, phone: form.phone || null,
