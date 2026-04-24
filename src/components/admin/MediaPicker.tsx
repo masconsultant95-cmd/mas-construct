@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { uploadToCloudinary } from "@/lib/cloudinary";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,13 +34,16 @@ export function MediaPicker({
   const upload = async (file: File) => {
     setUploading(true);
     try {
-      const ext = file.name.split(".").pop();
-      const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-      const { error: upErr } = await supabase.storage.from("public-media").upload(path, file);
-      if (upErr) throw upErr;
-      const { data: { publicUrl } } = supabase.storage.from("public-media").getPublicUrl(path);
+      const result = await uploadToCloudinary(file, "media");
       const { error: dbErr } = await supabase.from("media").insert({
-        path, url: publicUrl, type: file.type, size: file.size, alt: file.name,
+        path: result.public_id,
+        url: result.secure_url,
+        type: file.type,
+        size: file.size,
+        alt: file.name,
+        width: result.width ?? null,
+        height: result.height ?? null,
+        cloudinary_public_id: result.public_id,
       });
       if (dbErr) throw dbErr;
       toast.success("Uploaded");
