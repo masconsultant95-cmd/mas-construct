@@ -8,16 +8,12 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import hero1 from "@/assets/hero-1.jpg";
+import { useSettings } from "@/hooks/useSettings";
 
 export default function Contact() {
-  const [settings, setSettings] = useState<any | null>(null);
+  const { settings } = useSettings();
   const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
-
-  useEffect(() => {
-    supabase.from("site_settings").select("contact_json").eq("id", 1).maybeSingle()
-      .then(({ data }) => setSettings(data?.contact_json || {}));
-  }, []);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();

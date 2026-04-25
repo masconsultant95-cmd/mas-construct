@@ -63,7 +63,7 @@ export default function Settings() {
 
   return (
     <>
-      <AdminPageHeader title="Site Settings" description="Brand, contact, social, SEO and integrations."
+      <AdminPageHeader title="Site Settings" description="Brand, contact, social, SEO and features."
         actions={<Button onClick={save} disabled={saving}>{saving && <Loader2 size={14} className="animate-spin mr-1"/>}Save changes</Button>} />
       <Tabs defaultValue="brand">
         <TabsList className="mb-6">
@@ -72,7 +72,6 @@ export default function Settings() {
           <TabsTrigger value="social">Social</TabsTrigger>
           <TabsTrigger value="seo">SEO</TabsTrigger>
           <TabsTrigger value="toggles">Features</TabsTrigger>
-          <TabsTrigger value="integrations">Integrations</TabsTrigger>
         </TabsList>
         <TabsContent value="brand" className="space-y-5 max-w-2xl">
           <ImageField label="Logo" value={s.logo_url} onChange={(v) => update({ logo_url: v })} />
@@ -105,10 +104,6 @@ export default function Settings() {
               <span className="text-sm">{k.replace("_", " ").replace(/^./, (c) => c.toUpperCase())}</span>
             </label>
           ))}
-        </TabsContent>
-        <TabsContent value="integrations" className="space-y-5 max-w-2xl">
-          <F label="Google Analytics ID"><Input value={s.integrations_json.ga_id ?? ""} onChange={(e) => updateJson("integrations_json", "ga_id", e.target.value)} placeholder="G-XXXXXXXXXX" /></F>
-          <F label="Google Tag Manager ID"><Input value={s.integrations_json.gtm_id ?? ""} onChange={(e) => updateJson("integrations_json", "gtm_id", e.target.value)} placeholder="GTM-XXXXXXX" /></F>
         </TabsContent>
       </Tabs>
     </>

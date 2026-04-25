@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { Loader2, Upload, Search, Trash2, Pencil, Copy, CloudUpload } from "lucide-react";
+import { Loader2, Upload, Search, Trash2, Pencil, Copy } from "lucide-react";
 import { toast } from "sonner";
 
 type M = { id: string; url: string; path: string; alt: string | null; type: string | null; size: number | null; created_at: string; cloudinary_public_id: string | null };
@@ -20,7 +20,6 @@ export default function MediaLibrary() {
   const [edit, setEdit] = useState<M | null>(null);
   const [editAlt, setEditAlt] = useState("");
   const [deleteRow, setDeleteRow] = useState<M | null>(null);
-  const [migrating, setMigrating] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -71,18 +70,6 @@ export default function MediaLibrary() {
     toast.success("Deleted"); setDeleteRow(null); load();
   };
 
-  const migrate = async () => {
-    if (!confirm("Migrate all existing media and CVs from Lovable Cloud to Cloudinary? This may take a few minutes.")) return;
-    setMigrating(true);
-    try {
-      const { data, error } = await supabase.functions.invoke("cloudinary-migrate", { body: {} });
-      if (error) throw error;
-      toast.success(`Migration done. Media: ${data.media_migrated}/${data.media_total}, CVs: ${data.cv_migrated}/${data.cv_total}`);
-      if (data.errors?.length) console.warn("Migration errors:", data.errors);
-      load();
-    } catch (e: any) { toast.error(e.message); }
-    finally { setMigrating(false); }
-  };
 
   const filtered = items.filter((i) => !q || (i.alt ?? "").toLowerCase().includes(q.toLowerCase()) || i.path.includes(q));
 
@@ -91,9 +78,6 @@ export default function MediaLibrary() {
       <AdminPageHeader title="Media Library" description={`${items.length} files`}
         actions={
           <div className="flex gap-2">
-            <Button variant="outline" onClick={migrate} disabled={migrating}>
-              {migrating ? <Loader2 size={14} className="animate-spin"/> : <CloudUpload size={14}/>} Migrate to Cloudinary
-            </Button>
             <label>
               <input type="file" accept="image/*" multiple className="hidden"
                 onChange={(e) => { if (e.target.files?.length) upload(e.target.files); e.currentTarget.value = ""; }} />

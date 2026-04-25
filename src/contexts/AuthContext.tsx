@@ -37,11 +37,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(s);
       setUser(s?.user ?? null);
       if (s?.user) {
-        setLoading(true);
-        setTimeout(async () => {
-          await loadRoles(s.user.id);
+        loadRoles(s.user.id).then(() => {
           setLoading(false);
-        }, 0);
+        });
       } else {
         setRoles([]);
         setLoading(false);

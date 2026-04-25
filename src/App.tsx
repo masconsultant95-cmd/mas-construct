@@ -49,13 +49,23 @@ import MediaLibrary from "@/pages/admin/modules/MediaLibrary";
 import UsersRoles from "@/pages/admin/modules/UsersRoles";
 import Settings from "@/pages/admin/modules/Settings";
 
-const queryClient = new QueryClient();
+import { HelmetProvider } from "react-helmet-async";
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      refetchOnWindowFocus: false,
+      retry: false,
+    },
+  },
+});
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
+    <HelmetProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
       <BrowserRouter>
         <AuthProvider>
           <Routes>
@@ -113,7 +123,8 @@ const App = () => (
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
-  </QueryClientProvider>
+  </HelmetProvider>
+</QueryClientProvider>
 );
 
 export default App;

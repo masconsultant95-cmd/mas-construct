@@ -4,21 +4,24 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const NAV = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/services", label: "Services" },
-  { to: "/projects", label: "Projects" },
-  { to: "/careers", label: "Careers" },
-  { to: "/blog", label: "Blog" },
-  { to: "/contact", label: "Contact" },
-];
+import { useSettings } from "@/hooks/useSettings";
 
 export function Header() {
+  const { settings } = useSettings();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const overHero = pathname === "/" && !scrolled;
+
+  const NAV = [
+    { to: "/", label: "Home" },
+    { to: "/about", label: "About" },
+    { to: "/services", label: "Services" },
+    { to: "/projects", label: "Projects" },
+    ...(settings.toggles_json.show_careers ? [{ to: "/careers", label: "Careers" }] : []),
+    ...(settings.toggles_json.show_blog ? [{ to: "/blog", label: "Blog" }] : []),
+    { to: "/contact", label: "Contact" },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -37,8 +40,14 @@ export function Header() {
       )}
     >
       <div className="container-page flex items-center justify-between h-16 md:h-20">
-        <Link to="/" className={cn("font-extrabold text-xl tracking-tight", overHero ? "text-white" : "text-foreground")}>
-          MAS<span className="text-primary">.</span>
+        <Link to="/" className={cn("flex items-center gap-2 font-extrabold text-xl tracking-tight", overHero ? "text-white" : "text-foreground")}>
+          {settings.logo_url ? (
+            <img src={settings.logo_url} alt={settings.brand_json.name} className="h-8 md:h-10 w-auto" />
+          ) : (
+            <>
+              {settings.brand_json.name}<span className="text-primary">.</span>
+            </>
+          )}
         </Link>
 
         <nav className="hidden lg:flex items-center gap-8">

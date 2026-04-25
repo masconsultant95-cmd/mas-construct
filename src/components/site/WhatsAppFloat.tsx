@@ -1,9 +1,16 @@
 import { MessageCircle } from "lucide-react";
+import { useSettings } from "@/hooks/useSettings";
 
 export function WhatsAppFloat() {
+  const { settings } = useSettings();
+  const phone = settings.contact_json.whatsapp || settings.contact_json.phone;
+  const cleanPhone = phone ? phone.replace(/\D/g, "") : "";
+
+  if (!settings.toggles_json.show_whatsapp || !cleanPhone) return null;
+
   return (
     <a
-      href="https://wa.me/201006031438"
+      href={`https://wa.me/${cleanPhone}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"

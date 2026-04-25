@@ -50,8 +50,8 @@ Deno.serve(async (req) => {
     const { data: userData } = await userClient.auth.getUser();
     const user = userData?.user;
     if (!user) return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-    const { data: isAdmin } = await userClient.rpc("has_role", { _user_id: user.id, _role: "admin" });
-    if (!isAdmin) return new Response(JSON.stringify({ error: "Admin only" }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    const { data: isStaff } = await userClient.rpc("is_staff", { _user_id: user.id });
+    if (!isStaff) return new Response(JSON.stringify({ error: "Access denied" }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
     const admin = createClient(supaUrl, serviceKey);
     const summary = { media_total: 0, media_migrated: 0, media_skipped: 0, media_failed: 0, cv_total: 0, cv_migrated: 0, cv_failed: 0, errors: [] as string[] };
