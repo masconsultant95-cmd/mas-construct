@@ -130,17 +130,17 @@ export default function Home() {
               <Button asChild variant="default"><Link to="/services">Our Services <ArrowRight size={16} className="ml-1"/></Link></Button>
             </div>
           </div>
-          <div className="grid sm:grid-cols-2 gap-px bg-border">
+          <div className="grid sm:grid-cols-2 gap-6">
             {liveServices.map((s) => {
               const Wrap: any = s.slug ? Link : "div";
               const props = s.slug ? { to: `/services/${s.slug}` } : {};
               return (
                 <motion.div key={s.t}
                   initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                  <Wrap {...props} className="block bg-background p-8 md:p-10 hover:bg-foreground hover:text-background transition-colors duration-300 group h-full">
+                  <Wrap {...props} className="block bg-background p-8 md:p-10 border border-border hover:border-primary hover:shadow-lg transition-all duration-300 group h-full rounded-sm">
                     <p className="text-primary font-bold text-lg">{s.n}.</p>
-                    <h3 className="text-xl md:text-2xl font-bold mt-3">{s.t}</h3>
-                    {s.d && <p className="mt-3 text-muted-foreground group-hover:text-background/70 leading-relaxed">{s.d}</p>}
+                    <h3 className="text-xl md:text-2xl font-bold mt-3 group-hover:text-primary transition-colors">{s.t}</h3>
+                    {s.d && <p className="mt-3 text-muted-foreground leading-relaxed">{s.d}</p>}
                   </Wrap>
                 </motion.div>
               );
@@ -153,14 +153,14 @@ export default function Home() {
       <section className="section-padding">
         <div className="container-page">
           <SectionHeading eyebrow="Our Expertise" title="Sectors we engineer for." />
-          <div className="mt-12 grid grid-cols-2 md:grid-cols-5 gap-px bg-border">
+          <div className="mt-12 grid grid-cols-2 md:grid-cols-5 gap-4">
             {EXPERTISE.map((e) => (
-              <Link key={e.slug} to={`/projects?category=${e.slug}`} className="group bg-background relative aspect-[4/5] overflow-hidden">
-                <img src={hero1} alt={e.t} loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 group-hover:scale-110 transition-all duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/60 to-transparent" />
+              <Link key={e.slug} to={`/projects?category=${e.slug}`} className="group bg-background relative aspect-[4/5] overflow-hidden rounded-sm border border-border hover:border-primary transition-all">
+                <img src={hero1} alt={e.t} loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-50 group-hover:scale-110 transition-all duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/40 to-transparent" />
                 <div className="relative h-full flex flex-col justify-between p-5 text-white">
                   <e.icon size={22} className="text-primary" />
-                  <h3 className="font-bold text-lg leading-tight">{e.t}</h3>
+                  <h3 className="font-bold text-lg leading-tight group-hover:text-primary transition-colors">{e.t}</h3>
                 </div>
               </Link>
             ))}

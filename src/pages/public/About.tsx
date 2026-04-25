@@ -14,19 +14,23 @@ export default function About() {
   const [timeline, setTimeline] = useState<any[]>([]);
   const [stats, setStats] = useState<any[]>([]);
   const [clients, setClients] = useState<any[]>([]);
+  const [countries, setCountries] = useState<any[]>([]);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     (async () => {
-      const [t, tl, st, cl] = await Promise.all([
+      const [t, tl, st, cl, cn] = await Promise.all([
         supabase.from("team_members").select("*").order("sort_order"),
         supabase.from("timeline_events").select("*").order("year", { ascending: true }),
         supabase.from("stats").select("*").order("sort_order"),
         supabase.from("clients").select("*").order("sort_order"),
+        supabase.from("countries").select("*").order("name"),
       ]);
       setTeam(t.data || []);
       setTimeline(tl.data || []);
       setStats(st.data || []);
       setClients(cl.data || []);
+      setCountries(cn.data || []);
     })();
   }, []);
 
@@ -152,14 +156,74 @@ export default function About() {
         <section className="section-padding">
           <div className="container-page">
             <SectionHeading eyebrow="Trusted By" title="Clients we've engineered for." />
-            <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-px bg-border">
-              {clients.map((c) => (
-                <div key={c.id} className="bg-background aspect-[3/2] flex items-center justify-center p-6 grayscale hover:grayscale-0 transition-all">
-                  {c.logo ? (
-                    <img src={c.logo} alt={c.name} className="max-w-full max-h-full object-contain" loading="lazy" />
-                  ) : (
-                    <span className="text-sm font-bold text-muted-foreground text-center">{c.name}</span>
-                  )}
+            <div className="mt-12 overflow-hidden relative">
+              <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-background to-transparent z-10" />
+              <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-background to-transparent z-10" />
+              
+              <motion.div 
+                className="flex gap-6 w-max py-4"
+                animate={isPaused ? { x: undefined } : { x: ["0%", "-50%"] }}
+                transition={{ 
+                  duration: 40, 
+                  ease: "linear", 
+                  repeat: Infinity 
+                }}
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}
+                style={{ display: 'flex' }}
+              >
+                {[...clients, ...clients, ...clients].map((c, i) => (
+                  <div 
+                    key={`${c.id}-${i}`} 
+                    className="w-[280px] flex-shrink-0 bg-background border border-border group hover:border-primary transition-all duration-300 rounded-sm overflow-hidden flex flex-col"
+                  >
+                    <div className="aspect-[3/2] flex items-center justify-center p-8 bg-white border-b border-border">
+                      {c.logo ? (
+                        <img src={c.logo} alt={c.name} className="max-w-full max-h-full object-contain" loading="lazy" />
+                      ) : (
+                        <span className="text-xl font-bold text-muted-foreground">{c.name.charAt(0)}</span>
+                      )}
+                    </div>
+                    <div className="p-4 bg-muted/30">
+                      <h3 className="font-bold text-sm truncate text-foreground/90">{c.name}</h3>
+                      {c.year && <p className="text-[10px] uppercase tracking-widest text-primary font-bold mt-1">Partnership since {c.year}</p>}
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* COUNTRIES - PREMIUM REDESIGN (GRID ONLY) */}
+      {countries.length > 0 && (
+        <section className="section-padding bg-[#0A0A0A] overflow-hidden relative">
+          {/* Decorative Elements */}
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+          <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+
+          <div className="container-page relative z-10 text-center">
+            <SectionHeading eyebrow="Global Presence" title="Markets we serve." light />
+            
+            <div className="mt-16 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 text-left">
+              {countries.map((c) => (
+                <div 
+                  key={c.id} 
+                  className="bg-white/[0.03] backdrop-blur-md p-8 border border-white/10 hover:border-primary/50 hover:bg-white/[0.05] transition-all duration-500 group rounded-none relative overflow-hidden"
+                >
+                  <div className="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-100 transition-opacity">
+                    <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                  </div>
+                  
+                  <div className="flex items-end justify-between mb-6">
+                    <span className="text-4xl font-black text-white/5 group-hover:text-primary/20 transition-colors tracking-tighter leading-none">{c.code}</span>
+                    <span className="text-[10px] font-bold text-primary tracking-[0.2em] uppercase">{c.projects_count || 0} Projects</span>
+                  </div>
+                  
+                  <h3 className="text-xl font-bold text-white group-hover:text-primary transition-colors">{c.name}</h3>
+                  <div className="mt-4 h-0.5 w-8 bg-primary/30 group-hover:w-full transition-all duration-700" />
                 </div>
               ))}
             </div>

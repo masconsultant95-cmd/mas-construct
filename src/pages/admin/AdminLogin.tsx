@@ -47,9 +47,8 @@ export default function AdminLogin() {
           </div>
           <Button type="submit" disabled={loading} className="w-full">{loading ? "Signing in…" : "Sign In"}</Button>
         </form>
-        <div className="mt-4 flex justify-between text-xs">
-          <Link to="/admin/forgot-password" className="text-muted-foreground hover:text-primary">Forgot password?</Link>
-          <Link to="/admin/signup" className="text-muted-foreground hover:text-primary">Create account</Link>
+        <div className="mt-4 text-center">
+          <span className="text-[10px] text-muted-foreground uppercase tracking-widest italic">Manual account management</span>
         </div>
       </div>
     </div>

@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, ReactNode } from "react
 import { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
-type Role = "admin" | "editor" | "author";
+type Role = "super_admin" | "admin";
 
 interface AuthCtx {
   user: User | null;
@@ -11,6 +11,7 @@ interface AuthCtx {
   loading: boolean;
   isStaff: boolean;
   isAdmin: boolean;
+  isSuperAdmin: boolean;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
   signUp: (email: string, password: string, fullName: string) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
@@ -63,7 +64,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     roles,
     loading,
     isStaff: roles.length > 0,
-    isAdmin: roles.includes("admin"),
+    isAdmin: roles.includes("super_admin") || roles.includes("admin"),
+    isSuperAdmin: roles.includes("super_admin"),
     signIn: async (email, password) => {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       return { error };

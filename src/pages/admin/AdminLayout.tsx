@@ -33,13 +33,13 @@ const NAV = [
   ]},
   { group: "System", items: [
     { to: "/admin/media", icon: Image, label: "Media Library" },
-    { to: "/admin/users", icon: Users, label: "Users & Roles", adminOnly: true },
+    { to: "/admin/users", icon: Users, label: "Admins & Roles", superAdminOnly: true },
     { to: "/admin/settings", icon: Settings, label: "Settings", adminOnly: true },
   ]},
 ];
 
 export default function AdminLayout() {
-  const { user, isAdmin, signOut } = useAuth();
+  const { user, isAdmin, isSuperAdmin, signOut } = useAuth();
 
   return (
     <div className="min-h-screen flex bg-muted">
@@ -53,7 +53,9 @@ export default function AdminLayout() {
             <div key={g.group}>
               <p className="text-[10px] uppercase tracking-widest text-muted-foreground/70 px-2 mb-2">{g.group}</p>
               <ul className="space-y-0.5">
-                {g.items.filter((i: any) => !i.adminOnly || isAdmin).map((i: any) => (
+                {g.items
+                  .filter((i: any) => (!i.adminOnly || isAdmin) && (!i.superAdminOnly || isSuperAdmin))
+                  .map((i: any) => (
                   <li key={i.to}>
                     <NavLink
                       to={i.to}

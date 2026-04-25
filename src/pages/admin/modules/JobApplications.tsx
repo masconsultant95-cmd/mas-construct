@@ -48,9 +48,39 @@ export default function JobApplications() {
   };
 
   const downloadCv = async (path: string) => {
-    const { data, error } = await supabase.storage.from("cvs").createSignedUrl(path, 60);
-    if (error) return toast.error(error.message);
-    window.open(data.signedUrl, "_blank");
+    try {
+      console.log("[JobApplications] Initiating CV download:", path);
+      
+      let fileUrl = path;
+      
+      // If it's a Supabase storage path, we still need a signed URL
+      if (!path.startsWith("http")) {
+        const { data, error } = await supabase.storage.from("cvs").createSignedUrl(path, 60);
+        if (error) throw error;
+        fileUrl = data.signedUrl;
+      } else if (path.includes("cloudinary.com")) {
+        // If it's a Cloudinary URL, append fl_attachment to force browser download
+        fileUrl = path.includes("?") 
+          ? `${path}&fl_attachment=${encodeURIComponent(`CV-${view?.name || "applicant"}.pdf`)}` 
+          : `${path}?fl_attachment=${encodeURIComponent(`CV-${view?.name || "applicant"}.pdf`)}`;
+      }
+
+      // Create a temporary link and click it to trigger the download
+      const link = document.createElement("a");
+      link.href = fileUrl;
+      link.setAttribute("download", `CV-${view?.name || "applicant"}.pdf`);
+      // For cross-origin downloads, _blank is sometimes safer to avoid blocking
+      link.target = "_blank"; 
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      toast.success("Download initiated");
+    } catch (err: any) {
+      console.error("[JobApplications] Download failed", err);
+      toast.error(`Download failed: ${err.message || "Unknown error"}`);
+      window.open(path, "_blank");
+    }
   };
 
   return (

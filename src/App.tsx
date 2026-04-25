@@ -22,9 +22,6 @@ import CmsPage from "@/pages/public/CmsPage";
 import NotFound from "@/pages/NotFound";
 
 import AdminLogin from "@/pages/admin/AdminLogin";
-import AdminSignup from "@/pages/admin/AdminSignup";
-import ForgotPassword from "@/pages/admin/ForgotPassword";
-import ResetPassword from "@/pages/admin/ResetPassword";
 import NoAccess from "@/pages/admin/NoAccess";
 import AdminLayout from "@/pages/admin/AdminLayout";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
@@ -81,9 +78,6 @@ const App = () => (
 
             {/* AUTH */}
             <Route path="/admin/login" element={<AdminLogin />} />
-            <Route path="/admin/signup" element={<AdminSignup />} />
-            <Route path="/admin/forgot-password" element={<ForgotPassword />} />
-            <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/admin/no-access" element={<NoAccess />} />
 
             {/* ADMIN */}

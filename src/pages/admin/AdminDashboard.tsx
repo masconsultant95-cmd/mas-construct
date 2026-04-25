@@ -50,18 +50,6 @@ export default function AdminDashboard() {
           </Card>
         ))}
       </div>
-      <Card className="p-6">
-        <h2 className="text-lg font-semibold">Phase 1 complete ✅</h2>
-        <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
-          Foundation is in place: design system, full database with RLS, storage buckets, layout, routing, and auth.
-          The admin modules (Projects, Services, Posts, Pages, etc.) will be built in Phase 2 and the live public pages
-          will be wired up to your data in Phase 3.
-        </p>
-        <p className="text-sm text-muted-foreground mt-4">
-          <strong>To grant yourself admin access:</strong> open Cloud → Database → user_roles table and insert a row with your
-          <code className="mx-1 px-1 py-0.5 bg-muted rounded text-xs">user_id</code> (find it in the auth.users table) and role = <code className="mx-1 px-1 py-0.5 bg-muted rounded text-xs">admin</code>.
-        </p>
-      </Card>
     </div>
   );
 }
