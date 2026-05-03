@@ -198,26 +198,64 @@ export default function About() {
         </section>
       )}
 
-      {/* COUNTRIES - WORLD MAP */}
+      {/* GLOBAL PRESENCE - PROFESSIONAL MAP SECTION */}
       {countries.length > 0 && (
-        <section className="section-padding bg-[#0A0A0A] overflow-hidden relative">
-          {/* Decorative Elements */}
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-          <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+        <section className="section-padding bg-[#070707] overflow-hidden relative border-t border-white/5">
+          {/* Subtle Grid Pattern Overlay */}
+          <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
+          
+          <div className="container-page relative z-10">
+            <div className="flex flex-col lg:flex-row gap-16 items-center">
+              {/* Left Side: Content & Stats */}
+              <div className="lg:w-1/3 text-left">
+                <div className="inline-flex items-center gap-2 mb-6">
+                  <div className="w-10 h-[1px] bg-primary" />
+                  <span className="eyebrow !mb-0 text-primary">Global Presence</span>
+                </div>
+                <h2 className="section-title text-white mb-8">Engineering excellence across borders.</h2>
+                <p className="text-white/60 mb-12 text-lg leading-relaxed">
+                  MAS Industrial serves as a global partner for mega-infrastructure projects, 
+                  bringing technical precision to diverse markets across the Middle East, Africa, and beyond.
+                </p>
+                
+                <div className="grid grid-cols-2 gap-8 p-8 bg-white/[0.02] border border-white/10 rounded-2xl backdrop-blur-sm">
+                  <div>
+                    <p className="text-4xl font-black text-primary mb-1">
+                      <Counter value={countries.length} />
+                    </p>
+                    <p className="text-[10px] uppercase tracking-widest text-white/40 font-bold">Active Markets</p>
+                  </div>
+                  <div>
+                    <p className="text-4xl font-black text-primary mb-1">
+                      <Counter value={countries.reduce((sum, c) => sum + (c.projects_count || 0), 0)} />
+                    </p>
+                    <p className="text-[10px] uppercase tracking-widest text-white/40 font-bold">Total Projects</p>
+                  </div>
+                </div>
 
-          <div className="container-page relative z-10 text-center">
-            <SectionHeading eyebrow="Global Presence" title="Markets we serve." light />
-            
-            <div className="mt-12 max-w-5xl mx-auto">
-              <WorldMap countries={countries} />
+                <div className="mt-12 flex items-center gap-4 group cursor-pointer">
+                  <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:border-primary/50 transition-colors">
+                    <div className="w-2 h-2 rounded-full bg-primary animate-ping" />
+                  </div>
+                  <span className="text-sm font-bold text-white/70 group-hover:text-white transition-colors">Live project tracking active</span>
+                </div>
+              </div>
+
+              {/* Right Side: Professional Map */}
+              <div className="lg:w-2/3 w-full relative">
+                <div className="bg-gradient-to-b from-white/[0.02] to-transparent p-4 rounded-[2rem] border border-white/5">
+                  <WorldMap countries={countries} />
+                </div>
+                
+                {/* Floating Map Labels */}
+                <div className="absolute top-8 left-8 p-4 bg-black/40 backdrop-blur-md border border-white/10 rounded-xl hidden md:block">
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 rounded-full bg-primary" />
+                    <span className="text-[10px] font-bold text-white/80 tracking-widest uppercase">Project Hubs</span>
+                  </div>
+                </div>
+              </div>
             </div>
-
-            {/* Country count summary */}
-            <p className="mt-8 text-white/50 text-sm">
-              Operating across <span className="text-primary font-bold">{countries.length}</span> countries with{" "}
-              <span className="text-primary font-bold">{countries.reduce((sum, c) => sum + (c.projects_count || 0), 0)}</span> projects delivered
-            </p>
           </div>
         </section>
       )}
