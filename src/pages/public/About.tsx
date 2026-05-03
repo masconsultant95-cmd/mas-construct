@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/components/site/PageHeader";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Counter } from "@/components/site/Counter";
+import { WorldMap } from "@/components/site/WorldMap";
 import { Button } from "@/components/ui/button";
 import hero1 from "@/assets/hero-1.jpg";
 import hero2 from "@/assets/hero-2.jpg";
@@ -197,7 +198,7 @@ export default function About() {
         </section>
       )}
 
-      {/* COUNTRIES - PREMIUM REDESIGN (GRID ONLY) */}
+      {/* COUNTRIES - WORLD MAP */}
       {countries.length > 0 && (
         <section className="section-padding bg-[#0A0A0A] overflow-hidden relative">
           {/* Decorative Elements */}
@@ -208,26 +209,15 @@ export default function About() {
           <div className="container-page relative z-10 text-center">
             <SectionHeading eyebrow="Global Presence" title="Markets we serve." light />
             
-            <div className="mt-16 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 text-left">
-              {countries.map((c) => (
-                <div 
-                  key={c.id} 
-                  className="bg-white/[0.03] backdrop-blur-md p-8 border border-white/10 hover:border-primary/50 hover:bg-white/[0.05] transition-all duration-500 group rounded-none relative overflow-hidden"
-                >
-                  <div className="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-100 transition-opacity">
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                  </div>
-                  
-                  <div className="flex items-end justify-between mb-6">
-                    <span className="text-4xl font-black text-white/5 group-hover:text-primary/20 transition-colors tracking-tighter leading-none">{c.code}</span>
-                    <span className="text-[10px] font-bold text-primary tracking-[0.2em] uppercase">{c.projects_count || 0} Projects</span>
-                  </div>
-                  
-                  <h3 className="text-xl font-bold text-white group-hover:text-primary transition-colors">{c.name}</h3>
-                  <div className="mt-4 h-0.5 w-8 bg-primary/30 group-hover:w-full transition-all duration-700" />
-                </div>
-              ))}
+            <div className="mt-12 max-w-5xl mx-auto">
+              <WorldMap countries={countries} />
             </div>
+
+            {/* Country count summary */}
+            <p className="mt-8 text-white/50 text-sm">
+              Operating across <span className="text-primary font-bold">{countries.length}</span> countries with{" "}
+              <span className="text-primary font-bold">{countries.reduce((sum, c) => sum + (c.projects_count || 0), 0)}</span> projects delivered
+            </p>
           </div>
         </section>
       )}

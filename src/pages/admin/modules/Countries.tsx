@@ -7,8 +7,23 @@ import { ConfirmDelete } from "@/components/admin/ConfirmDelete";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Plus, Pencil, Trash2 } from "lucide-react";
+import { Plus, Pencil, Trash2, Check, ChevronsUpDown } from "lucide-react";
 import { toast } from "sonner";
+import { lookupCountry, getCountryNames } from "@/lib/admin/countryCoords";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
 
 type C = { id: string; name: string; code: string | null; lat: number | null; lng: number | null; projects_count: number };
 const empty: Omit<C, "id"> = { name: "", code: "", lat: null, lng: null, projects_count: 0 };
@@ -21,6 +36,9 @@ export default function Countries() {
   const [form, setForm] = useState<Omit<C, "id">>(empty);
   const [saving, setSaving] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [comboOpen, setComboOpen] = useState(false);
+
+  const allNames = getCountryNames();
 
   const load = async () => {
     setLoading(true);
@@ -33,6 +51,23 @@ export default function Countries() {
 
   const openNew = () => { setEditing(null); setForm(empty); setOpen(true); };
   const openEdit = (r: C) => { setEditing(r); setForm({ ...r }); setOpen(true); };
+
+  const selectCountry = (name: string) => {
+    const match = lookupCountry(name);
+    if (match) {
+      setForm({
+        ...form,
+        name,
+        lat: match.lat,
+        lng: match.lng,
+        code: match.code,
+      });
+      toast.success(`${name} coordinates auto-filled`);
+    } else {
+      setForm({ ...form, name });
+    }
+    setComboOpen(false);
+  };
 
   const submit = async () => {
     if (!form.name) { toast.error("Name required"); return; }
@@ -72,13 +107,90 @@ export default function Countries() {
       />
       <CrudDrawer open={open} onOpenChange={setOpen} onSubmit={submit} saving={saving}
         title={editing ? "Edit country" : "New country"}>
-        <Field label="Name"><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
-        <Field label="ISO code"><Input value={form.code ?? ""} onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })} maxLength={3} /></Field>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="Latitude"><Input type="number" step="0.0001" value={form.lat ?? ""} onChange={(e) => setForm({ ...form, lat: e.target.value ? +e.target.value : null })} /></Field>
-          <Field label="Longitude"><Input type="number" step="0.0001" value={form.lng ?? ""} onChange={(e) => setForm({ ...form, lng: e.target.value ? +e.target.value : null })} /></Field>
+        
+        <div className="space-y-1.5 flex flex-col">
+          <Label className="text-xs">Select Country</Label>
+          <Popover open={comboOpen} onOpenChange={setComboOpen}>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                role="combobox"
+                aria-expanded={comboOpen}
+                className="justify-between font-normal"
+              >
+                {form.name || "Select country..."}
+                <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-[300px] p-0" align="start">
+              <Command>
+                <CommandInput placeholder="Search country..." />
+                <CommandList>
+                  <CommandEmpty>No country found.</CommandEmpty>
+                  <CommandGroup>
+                    {allNames.map((name) => (
+                      <CommandItem
+                        key={name}
+                        value={name}
+                        onSelect={() => selectCountry(name)}
+                      >
+                        <Check
+                          className={cn(
+                            "mr-2 h-4 w-4",
+                            form.name === name ? "opacity-100" : "opacity-0"
+                          )}
+                        />
+                        {name}
+                      </CommandItem>
+                    ))}
+                  </CommandGroup>
+                </CommandList>
+              </Command>
+            </PopoverContent>
+          </Popover>
+          {form.lat && form.lng && (
+            <div className="flex items-center gap-1 text-xs text-green-600 mt-1">
+              <Check size={12} /> Data auto-filled for {form.name}
+            </div>
+          )}
         </div>
-        <Field label="Projects count"><Input type="number" value={form.projects_count} onChange={(e) => setForm({ ...form, projects_count: +e.target.value })} /></Field>
+
+        <div className="grid grid-cols-2 gap-3 mt-4">
+          <Field label="ISO code">
+            <Input 
+              value={form.code ?? ""} 
+              onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })} 
+              maxLength={3} 
+              placeholder="e.g. EG"
+            />
+          </Field>
+          <Field label="Projects count">
+            <Input 
+              type="number" 
+              value={form.projects_count} 
+              onChange={(e) => setForm({ ...form, projects_count: +e.target.value })} 
+            />
+          </Field>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <Field label="Latitude">
+            <Input 
+              type="number" 
+              step="0.0001" 
+              value={form.lat ?? ""} 
+              onChange={(e) => setForm({ ...form, lat: e.target.value ? +e.target.value : null })} 
+            />
+          </Field>
+          <Field label="Longitude">
+            <Input 
+              type="number" 
+              step="0.0001" 
+              value={form.lng ?? ""} 
+              onChange={(e) => setForm({ ...form, lng: e.target.value ? +e.target.value : null })} 
+            />
+          </Field>
+        </div>
       </CrudDrawer>
       <ConfirmDelete open={!!deleteId} onOpenChange={(v) => !v && setDeleteId(null)} onConfirm={remove} />
     </>
