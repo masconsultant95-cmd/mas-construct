@@ -7,6 +7,7 @@ import hero1 from "@/assets/hero-1.jpg";
 import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { Counter } from "@/components/site/Counter";
 import { supabase } from "@/integrations/supabase/client";
 
 const SLIDES = [
@@ -180,7 +181,9 @@ export default function Home() {
         <div className="container-page grid grid-cols-2 md:grid-cols-4 gap-8">
           {liveStats.map((s) => (
             <div key={s.l}>
-              <p className="text-5xl md:text-6xl font-extrabold text-primary">{s.v}{s.s}</p>
+              <p className="text-5xl md:text-6xl font-extrabold text-primary">
+                <Counter value={Number(s.v)} />{s.s}
+              </p>
               <p className="mt-2 text-white/70 text-sm uppercase tracking-widest">{s.l}</p>
             </div>
           ))}

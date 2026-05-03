@@ -5,6 +5,7 @@ import { ArrowRight, Linkedin, Mail } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/components/site/PageHeader";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { Counter } from "@/components/site/Counter";
 import { Button } from "@/components/ui/button";
 import hero1 from "@/assets/hero-1.jpg";
 import hero2 from "@/assets/hero-2.jpg";
@@ -75,7 +76,7 @@ export default function About() {
               {stats.map((s) => (
                 <div key={s.id}>
                   <p className="text-5xl md:text-6xl font-extrabold text-primary">
-                    {s.value}{s.suffix || ""}
+                    <Counter value={Number(s.value)} />{s.suffix || ""}
                   </p>
                   <p className="mt-2 text-white/70 text-sm uppercase tracking-widest">{s.label}</p>
                 </div>
