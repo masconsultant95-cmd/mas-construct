@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import hero1 from "@/assets/hero-1.jpg";
 import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
+import masOwner from "@/assets/mas-owner.jpeg";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Counter } from "@/components/site/Counter";
 import { supabase } from "@/integrations/supabase/client";
@@ -120,7 +121,7 @@ export default function Home() {
       <section className="section-padding">
         <div className="container-page grid md:grid-cols-2 gap-12 md:gap-16 items-center">
           <div className="aspect-[4/3] bg-muted overflow-hidden">
-            <img src={hero2} alt="MAS engineering work" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" loading="lazy" />
+            <img src={masOwner} alt="MAS engineering work" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" loading="lazy" />
           </div>
           <div>
             <p className="eyebrow mb-3">About Us</p>
