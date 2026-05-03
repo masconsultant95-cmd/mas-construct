@@ -11,7 +11,7 @@ const NAV = [
     { to: "/admin", end: true, icon: LayoutDashboard, label: "Dashboard" },
   ]},
   { group: "Content", items: [
-    { to: "/admin/pages", icon: FileText, label: "Pages" },
+    { to: "/admin/hero-slides", icon: Image, label: "Hero Slides" },
     { to: "/admin/projects", icon: Building2, label: "Projects" },
     { to: "/admin/services", icon: Briefcase, label: "Services" },
     { to: "/admin/posts", icon: Newspaper, label: "Blog Posts" },

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Building2, Factory, Truck, ShoppingBag, FlaskConical } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import hero1 from "@/assets/hero-1.jpg";
 import hero2 from "@/assets/hero-2.jpg";
@@ -10,7 +10,7 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { Counter } from "@/components/site/Counter";
 import { supabase } from "@/integrations/supabase/client";
 
-const SLIDES = [
+const FALLBACK_SLIDES = [
   { img: hero1, eyebrow: "Engineering Excellence", title: "Building the Industrial Future", sub: "Two decades delivering pharmaceutical, industrial and logistics mega-projects across the Middle East and Africa." },
   { img: hero2, eyebrow: "Pharmaceutical Expertise", title: "Precision Where It Matters Most", sub: "From cleanroom design to full facility commissioning — engineered to GMP standards." },
   { img: hero3, eyebrow: "Logistics & Warehousing", title: "Scale That Moves Industries", sub: "Aerial-view-grade infrastructure designed for tomorrow's supply chains." },
@@ -23,12 +23,12 @@ const FALLBACK_SERVICES = [
   { n: "04", t: "Specialized Services", d: "GMP cleanrooms, BIM, sustainability, fire safety and feasibility studies." },
 ];
 
-const EXPERTISE = [
-  { t: "Pharmaceutical", icon: FlaskConical, slug: "pharmaceutical" },
-  { t: "Industrial", icon: Factory, slug: "industrial" },
-  { t: "Office Building", icon: Building2, slug: "office" },
-  { t: "Logistics & Warehousing", icon: Truck, slug: "logistics" },
-  { t: "Malls & Retail", icon: ShoppingBag, slug: "retail" },
+const FALLBACK_EXPERTISE = [
+  { t: "Pharmaceutical", slug: "pharmaceutical", image: null as string | null },
+  { t: "Industrial", slug: "industrial", image: null },
+  { t: "Office Building", slug: "office", image: null },
+  { t: "Logistics & Warehousing", slug: "logistics", image: null },
+  { t: "Malls & Retail", slug: "retail", image: null },
 ];
 
 const FALLBACK_STATS = [
@@ -43,24 +43,33 @@ export default function Home() {
   const [services, setServices] = useState<any[]>([]);
   const [stats, setStats] = useState<any[]>([]);
   const [projects, setProjects] = useState<any[]>([]);
-
-  useEffect(() => {
-    const t = setInterval(() => setIdx((i) => (i + 1) % SLIDES.length), 6000);
-    return () => clearInterval(t);
-  }, []);
+  const [heroSlides, setHeroSlides] = useState<any[]>([]);
+  const [categories, setCategories] = useState<any[]>([]);
 
   useEffect(() => {
     (async () => {
-      const [s, st, pr] = await Promise.all([
+      const [s, st, pr, hs, cat] = await Promise.all([
         supabase.from("services").select("id,slug,title,short_desc,number").eq("is_published", true).order("sort_order").limit(4),
         supabase.from("stats").select("*").order("sort_order"),
         supabase.from("projects").select("id,slug,title,cover_image,location,year,project_categories(name)").eq("is_published", true).eq("is_featured", true).order("sort_order").limit(6),
+        supabase.from("hero_slides").select("*").eq("is_active", true).order("sort_order"),
+        supabase.from("project_categories").select("id,slug,name,image,sort_order").order("sort_order"),
       ]);
       setServices(s.data || []);
       setStats(st.data || []);
       setProjects(pr.data || []);
+      setHeroSlides(hs.data || []);
+      setCategories(cat.data || []);
     })();
   }, []);
+
+  const liveSlides = heroSlides.length > 0
+    ? heroSlides.map((s) => ({ img: s.image, eyebrow: s.eyebrow || "", title: s.title, sub: s.subtitle || "" }))
+    : FALLBACK_SLIDES;
+
+  const liveExpertise = categories.length > 0
+    ? categories.map((c) => ({ t: c.name, slug: c.slug, image: c.image }))
+    : FALLBACK_EXPERTISE;
 
   const liveServices = services.length > 0
     ? services.map((s, i) => ({ slug: s.slug, n: s.number || String(i + 1).padStart(2, "0"), t: s.title, d: s.short_desc || "" }))
@@ -69,21 +78,28 @@ export default function Home() {
     ? stats.map((s) => ({ v: s.value, s: s.suffix || "", l: s.label }))
     : FALLBACK_STATS;
 
+  useEffect(() => {
+    const count = liveSlides.length;
+    if (count <= 1) return;
+    const t = setInterval(() => setIdx((i) => (i + 1) % count), 6000);
+    return () => clearInterval(t);
+  }, [liveSlides.length]);
+
   return (
     <>
       {/* HERO SLIDER */}
       <section className="relative h-[100vh] min-h-[600px] overflow-hidden bg-foreground">
-        {SLIDES.map((s, i) => (
-          <div key={i} className={"absolute inset-0 transition-opacity duration-1000 " + (i === idx ? "opacity-100" : "opacity-0")}>
+        {liveSlides.map((s, i) => (
+          <div key={i} className={"absolute inset-0 transition-opacity duration-1000 " + (i === idx % liveSlides.length ? "opacity-100" : "opacity-0")}>
             <img src={s.img} alt="" className="w-full h-full object-cover" />
             <div className="absolute inset-0" style={{ background: "var(--gradient-hero)" }} />
           </div>
         ))}
         <div className="container-page relative h-full flex items-end pb-24 md:pb-32">
           <motion.div key={idx} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl">
-            <p className="eyebrow mb-4">{SLIDES[idx].eyebrow}</p>
-            <h1 className="text-4xl md:text-7xl font-extrabold text-white leading-[1.05] tracking-tight">{SLIDES[idx].title}</h1>
-            <p className="mt-5 text-white/80 text-lg max-w-xl">{SLIDES[idx].sub}</p>
+            <p className="eyebrow mb-4">{liveSlides[idx % liveSlides.length].eyebrow}</p>
+            <h1 className="text-4xl md:text-7xl font-extrabold text-white leading-[1.05] tracking-tight">{liveSlides[idx % liveSlides.length].title}</h1>
+            <p className="mt-5 text-white/80 text-lg max-w-xl">{liveSlides[idx % liveSlides.length].sub}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg"><Link to="/projects">View Projects <ArrowRight size={16} className="ml-1"/></Link></Button>
               <Button asChild size="lg" variant="outline" className="bg-transparent text-white border-white/40 hover:bg-white hover:text-foreground">
@@ -93,9 +109,9 @@ export default function Home() {
           </motion.div>
         </div>
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2">
-          {SLIDES.map((_, i) => (
+          {liveSlides.map((_, i) => (
             <button key={i} onClick={() => setIdx(i)} aria-label={`Slide ${i + 1}`}
-              className={"h-1.5 transition-all " + (i === idx ? "w-10 bg-primary" : "w-4 bg-white/40")} />
+              className={"h-1.5 transition-all " + (i === idx % liveSlides.length ? "w-10 bg-primary" : "w-4 bg-white/40")} />
           ))}
         </div>
       </section>
@@ -154,13 +170,12 @@ export default function Home() {
       <section className="section-padding">
         <div className="container-page">
           <SectionHeading eyebrow="Our Expertise" title="Sectors we engineer for." />
-          <div className="mt-12 grid grid-cols-2 md:grid-cols-5 gap-4">
-            {EXPERTISE.map((e) => (
+          <div className={`mt-12 grid grid-cols-2 gap-4 ${liveExpertise.length <= 5 ? "md:grid-cols-5" : "md:grid-cols-4 lg:grid-cols-5"}`}>
+            {liveExpertise.map((e) => (
               <Link key={e.slug} to={`/projects?category=${e.slug}`} className="group bg-background relative aspect-[4/5] overflow-hidden rounded-sm border border-border hover:border-primary transition-all">
-                <img src={hero1} alt={e.t} loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-50 group-hover:scale-110 transition-all duration-700" />
+                <img src={e.image || hero1} alt={e.t} loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-50 group-hover:scale-110 transition-all duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/40 to-transparent" />
-                <div className="relative h-full flex flex-col justify-between p-5 text-white">
-                  <e.icon size={22} className="text-primary" />
+                <div className="relative h-full flex flex-col justify-end p-5 text-white">
                   <h3 className="font-bold text-lg leading-tight group-hover:text-primary transition-colors">{e.t}</h3>
                 </div>
               </Link>

@@ -41,6 +41,7 @@ import Clients from "@/pages/admin/modules/Clients";
 import Timeline from "@/pages/admin/modules/Timeline";
 import Stats from "@/pages/admin/modules/Stats";
 import Countries from "@/pages/admin/modules/Countries";
+import HeroSlides from "@/pages/admin/modules/HeroSlides";
 import ContactMessages from "@/pages/admin/modules/ContactMessages";
 import JobApplications from "@/pages/admin/modules/JobApplications";
 import Comments from "@/pages/admin/modules/Comments";
@@ -93,6 +94,7 @@ const App = () => (
             {/* ADMIN */}
             <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
               <Route index element={<AdminDashboard />} />
+              <Route path="hero-slides" element={<HeroSlides />} />
               <Route path="pages" element={<PagesList />} />
               <Route path="pages/:id" element={<PageEdit />} />
               <Route path="projects" element={<ProjectsList />} />
