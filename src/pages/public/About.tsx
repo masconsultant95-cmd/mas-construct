@@ -8,6 +8,7 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { Counter } from "@/components/site/Counter";
 import { WorldMap } from "@/components/site/WorldMap";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import hero1 from "@/assets/hero-1.jpg";
 import hero2 from "@/assets/hero-2.jpg";
 import masOwner from "@/assets/mas-owner.jpeg";
@@ -165,35 +166,48 @@ export default function About() {
               <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-white to-transparent z-10" />
               <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-white to-transparent z-10" />
               
-              <motion.div 
-                className="flex gap-16 w-max items-center py-8"
-                animate={isPaused ? { x: undefined } : { x: ["0%", "-50%"] }}
-                transition={{ 
-                  duration: 30, 
-                  ease: "linear", 
-                  repeat: Infinity 
-                }}
-                onMouseEnter={() => setIsPaused(true)}
-                onMouseLeave={() => setIsPaused(false)}
-              >
-                {[...clients, ...clients].map((c, i) => (
-                  <div 
-                    key={`${c.id}-${i}`} 
-                    className="w-[180px] h-[100px] flex-shrink-0 flex items-center justify-center group"
-                  >
-                    {c.logo ? (
-                      <img 
-                        src={c.logo} 
-                        alt={c.name} 
-                        className="max-w-full max-h-full object-contain filter grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" 
-                        loading="lazy" 
-                      />
-                    ) : (
-                      <span className="text-xl font-bold text-muted-foreground/30 group-hover:text-primary transition-colors">{c.name}</span>
-                    )}
-                  </div>
-                ))}
-              </motion.div>
+              <TooltipProvider delayDuration={100}>
+                <motion.div 
+                  className="flex gap-16 w-max items-center py-8"
+                  animate={isPaused ? { x: undefined } : { x: ["0%", "-50%"] }}
+                  transition={{ 
+                    duration: 30, 
+                    ease: "linear", 
+                    repeat: Infinity 
+                  }}
+                  onMouseEnter={() => setIsPaused(true)}
+                  onMouseLeave={() => setIsPaused(false)}
+                >
+                  {[...clients, ...clients].map((c, i) => (
+                    <Tooltip key={`${c.id}-${i}`}>
+                      <TooltipTrigger asChild>
+                        <div className="w-[180px] h-[100px] flex-shrink-0 flex items-center justify-center group cursor-help">
+                          {c.logo ? (
+                            <img 
+                              src={c.logo} 
+                              alt={c.name} 
+                              className="max-w-full max-h-full object-contain filter grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" 
+                              loading="lazy" 
+                            />
+                          ) : (
+                            <span className="text-xl font-bold text-muted-foreground/30 group-hover:text-primary transition-colors">{c.name}</span>
+                          )}
+                        </div>
+                      </TooltipTrigger>
+                      <TooltipContent className="bg-black text-white border-white/10 px-4 py-3 rounded-xl shadow-2xl">
+                        <div className="text-center">
+                          <p className="font-bold text-base">{c.name}</p>
+                          {c.year && (
+                            <p className="text-[10px] uppercase tracking-[0.2em] text-primary font-bold mt-1">
+                              Partnership since {c.year}
+                            </p>
+                          )}
+                        </div>
+                      </TooltipContent>
+                    </Tooltip>
+                  ))}
+                </motion.div>
+              </TooltipProvider>
             </div>
           </div>
         </section>
