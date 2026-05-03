@@ -174,7 +174,7 @@ export default function Home() {
           <div className={`mt-12 grid grid-cols-2 gap-4 ${liveExpertise.length <= 5 ? "md:grid-cols-5" : "md:grid-cols-4 lg:grid-cols-5"}`}>
             {liveExpertise.map((e) => (
               <Link key={e.slug} to={`/projects?category=${e.slug}`} className="group bg-background relative aspect-[4/5] overflow-hidden rounded-sm border border-border hover:border-primary transition-all">
-                <img src={e.image || hero1} alt={e.t} loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-50 group-hover:scale-110 transition-all duration-700" />
+                <img src={e.image || hero1} alt={e.t} loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-50 group-hover:scale-110 transition-all duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/40 to-transparent" />
                 <div className="relative h-full flex flex-col justify-end p-5 text-white">
                   <h3 className="font-bold text-lg leading-tight group-hover:text-primary transition-colors">{e.t}</h3>

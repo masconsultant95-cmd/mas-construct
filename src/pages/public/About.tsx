@@ -10,6 +10,7 @@ import { WorldMap } from "@/components/site/WorldMap";
 import { Button } from "@/components/ui/button";
 import hero1 from "@/assets/hero-1.jpg";
 import hero2 from "@/assets/hero-2.jpg";
+import masOwner from "@/assets/mas-owner.jpeg";
 
 export default function About() {
   const [team, setTeam] = useState<any[]>([]);
@@ -49,7 +50,7 @@ export default function About() {
       <section className="section-padding">
         <div className="container-page grid md:grid-cols-2 gap-12 md:gap-16 items-center">
           <div className="aspect-[4/3] overflow-hidden">
-            <img src={hero2} alt="MAS engineering" className="w-full h-full object-cover" loading="lazy" />
+            <img src={masOwner} alt="MAS engineering" className="w-full h-full object-cover" loading="lazy" />
           </div>
           <div>
             <p className="eyebrow mb-3">Who We Are</p>
@@ -153,43 +154,43 @@ export default function About() {
         </section>
       )}
 
-      {/* CLIENTS */}
+      {/* CLIENTS - PROFESSIONAL LOGO WALL */}
       {clients.length > 0 && (
-        <section className="section-padding">
+        <section className="section-padding bg-white border-t border-muted">
           <div className="container-page">
             <SectionHeading eyebrow="Trusted By" title="Clients we've engineered for." />
-            <div className="mt-12 overflow-hidden relative">
-              <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-background to-transparent z-10" />
-              <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-background to-transparent z-10" />
+            
+            <div className="mt-16 overflow-hidden relative">
+              {/* Soft Gradient Masks */}
+              <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-white to-transparent z-10" />
+              <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-white to-transparent z-10" />
               
               <motion.div 
-                className="flex gap-6 w-max py-4"
+                className="flex gap-16 w-max items-center py-8"
                 animate={isPaused ? { x: undefined } : { x: ["0%", "-50%"] }}
                 transition={{ 
-                  duration: 40, 
+                  duration: 30, 
                   ease: "linear", 
                   repeat: Infinity 
                 }}
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
-                style={{ display: 'flex' }}
               >
-                {[...clients, ...clients, ...clients].map((c, i) => (
+                {[...clients, ...clients].map((c, i) => (
                   <div 
                     key={`${c.id}-${i}`} 
-                    className="w-[280px] flex-shrink-0 bg-background border border-border group hover:border-primary transition-all duration-300 rounded-sm overflow-hidden flex flex-col"
+                    className="w-[180px] h-[100px] flex-shrink-0 flex items-center justify-center group"
                   >
-                    <div className="aspect-[3/2] flex items-center justify-center p-8 bg-white border-b border-border">
-                      {c.logo ? (
-                        <img src={c.logo} alt={c.name} className="max-w-full max-h-full object-contain" loading="lazy" />
-                      ) : (
-                        <span className="text-xl font-bold text-muted-foreground">{c.name.charAt(0)}</span>
-                      )}
-                    </div>
-                    <div className="p-4 bg-muted/30">
-                      <h3 className="font-bold text-sm truncate text-foreground/90">{c.name}</h3>
-                      {c.year && <p className="text-[10px] uppercase tracking-widest text-primary font-bold mt-1">Partnership since {c.year}</p>}
-                    </div>
+                    {c.logo ? (
+                      <img 
+                        src={c.logo} 
+                        alt={c.name} 
+                        className="max-w-full max-h-full object-contain filter grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" 
+                        loading="lazy" 
+                      />
+                    ) : (
+                      <span className="text-xl font-bold text-muted-foreground/30 group-hover:text-primary transition-colors">{c.name}</span>
+                    )}
                   </div>
                 ))}
               </motion.div>
