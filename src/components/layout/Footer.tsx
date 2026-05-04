@@ -47,11 +47,23 @@ export function Footer() {
     <footer className="dark-section">
       <div className="container-page py-16 grid gap-10 md:grid-cols-4">
         <div className="md:col-span-1">
-          <Link to="/" className="text-2xl font-extrabold tracking-tight">
-            {settings.logo_url ? (
-               <img src={settings.logo_url} alt={settings.brand_json.name} className="h-8 w-auto object-contain" />
-            ) : (
-              <>{settings.brand_json.name}<span className="text-primary">.</span></>
+          <Link to="/" className="flex flex-col items-start gap-1 group">
+            {settings.logo_url && (
+               <img 
+                 src={settings.logo_url} 
+                 alt={settings.brand_json.name} 
+                 style={{ height: `${(settings.brand_json.logo_height || 40) * 0.8}px` }} 
+                 className="w-auto object-contain transition-transform group-hover:scale-105" 
+               />
+            )}
+            
+            {(settings.brand_json.show_title_with_logo || !settings.logo_url) && (
+              <span className={cn(
+                "font-black tracking-tight leading-none text-white",
+                settings.logo_url ? "text-[10px] uppercase opacity-70 mt-1" : "text-2xl"
+              )}>
+                {settings.brand_json.name}<span className="text-primary">.</span>
+              </span>
             )}
           </Link>
           <p className="mt-4 text-sm text-white/70 leading-relaxed">

@@ -23,7 +23,12 @@ export function Meta({ title, description, ogImage }: MetaProps) {
       <meta name="description" content={finalDescription} />
       
       {/* Favicon */}
-      {settings.favicon_url && <link rel="icon" href={settings.favicon_url} />}
+      {settings.favicon_url && (
+        <>
+          <link rel="icon" href={settings.favicon_url} sizes={`${settings.brand_json.favicon_size || 32}x${settings.brand_json.favicon_size || 32}`} />
+          <link rel="apple-touch-icon" href={settings.favicon_url} />
+        </>
+      )}
       
       {/* Open Graph */}
       <meta property="og:title" content={finalTitle} />

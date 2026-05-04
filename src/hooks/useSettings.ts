@@ -5,7 +5,13 @@ export type SiteSettings = {
   id: number;
   logo_url: string | null;
   favicon_url: string | null;
-  brand_json: { name: string; tagline: string };
+  brand_json: { 
+    name: string; 
+    tagline: string; 
+    logo_height?: number; 
+    favicon_size?: number;
+    show_title_with_logo?: boolean;
+  };
   contact_json: { email: string; phone: string; whatsapp: string; address: string };
   social_json: { linkedin: string; twitter: string; facebook: string; instagram: string; youtube: string };
   seo_json: { title: string; description: string; og_image: string };
@@ -16,7 +22,13 @@ const DEFAULT_SETTINGS: SiteSettings = {
   id: 1,
   logo_url: null,
   favicon_url: null,
-  brand_json: { name: "MAS", tagline: "" },
+  brand_json: { 
+    name: "MAS", 
+    tagline: "", 
+    logo_height: 40, 
+    favicon_size: 32,
+    show_title_with_logo: true 
+  },
   contact_json: { email: "mas.cecenter@gmail.com", phone: "+20 100 603 1438", whatsapp: "", address: "11 ST-Mohamed Elnady, Nasr City, Cairo, Egypt" },
   social_json: { linkedin: "", twitter: "", facebook: "", instagram: "", youtube: "" },
   seo_json: { title: "MAS Consulting Engineering Center", description: "Engineering Excellence Since 1999", og_image: "" },

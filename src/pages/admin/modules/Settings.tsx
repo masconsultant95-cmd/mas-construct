@@ -24,7 +24,13 @@ type Settings = {
 
 const DEFAULT: Omit<Settings, "id"> = {
   logo_url: null, favicon_url: null,
-  brand_json: { name: "MAS", tagline: "" },
+  brand_json: { 
+    name: "MAS", 
+    tagline: "", 
+    logo_height: 40, 
+    favicon_size: 32,
+    show_title_with_logo: true 
+  },
   contact_json: { email: "", phone: "", whatsapp: "", address: "" },
   social_json: { linkedin: "", twitter: "", facebook: "", instagram: "", youtube: "" },
   seo_json: { title: "", description: "", og_image: "" },
@@ -41,7 +47,16 @@ export default function Settings() {
     setLoading(true);
     const { data, error } = await supabase.from("site_settings").select("*").eq("id", 1).maybeSingle();
     if (error) toast.error(error.message);
-    if (data) setS({ ...DEFAULT, ...data, brand_json: { ...DEFAULT.brand_json, ...(data.brand_json as any) }, contact_json: { ...DEFAULT.contact_json, ...(data.contact_json as any) }, social_json: { ...DEFAULT.social_json, ...(data.social_json as any) }, seo_json: { ...DEFAULT.seo_json, ...(data.seo_json as any) }, toggles_json: { ...DEFAULT.toggles_json, ...(data.toggles_json as any) }, integrations_json: { ...DEFAULT.integrations_json, ...(data.integrations_json as any) } });
+    if (data) setS({ 
+      ...DEFAULT, 
+      ...data, 
+      brand_json: { ...DEFAULT.brand_json, ...(data.brand_json as any) }, 
+      contact_json: { ...DEFAULT.contact_json, ...(data.contact_json as any) }, 
+      social_json: { ...DEFAULT.social_json, ...(data.social_json as any) }, 
+      seo_json: { ...DEFAULT.seo_json, ...(data.seo_json as any) }, 
+      toggles_json: { ...DEFAULT.toggles_json, ...(data.toggles_json as any) }, 
+      integrations_json: { ...DEFAULT.integrations_json, ...(data.integrations_json as any) } 
+    });
     else setS({ id: 1, ...DEFAULT });
     setLoading(false);
   };
@@ -73,11 +88,36 @@ export default function Settings() {
           <TabsTrigger value="seo">SEO</TabsTrigger>
           <TabsTrigger value="toggles">Features</TabsTrigger>
         </TabsList>
-        <TabsContent value="brand" className="space-y-5 max-w-2xl">
-          <ImageField label="Logo" value={s.logo_url} onChange={(v) => update({ logo_url: v })} />
-          <ImageField label="Favicon" value={s.favicon_url} onChange={(v) => update({ favicon_url: v })} />
+        <TabsContent value="brand" className="space-y-6 max-w-2xl">
+          <div className="grid md:grid-cols-2 gap-6">
+            <ImageField label="Logo" value={s.logo_url} onChange={(v) => update({ logo_url: v })} />
+            <ImageField label="Favicon" value={s.favicon_url} onChange={(v) => update({ favicon_url: v })} />
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-6">
+            <F label="Logo Height (px)">
+              <Input type="number" value={s.brand_json.logo_height ?? 40} onChange={(e) => updateJson("brand_json", "logo_height", Number(e.target.value))} />
+            </F>
+            <F label="Favicon Size (px)">
+              <Input type="number" value={s.brand_json.favicon_size ?? 32} onChange={(e) => updateJson("brand_json", "favicon_size", Number(e.target.value))} />
+            </F>
+          </div>
+
           <F label="Brand name"><Input value={s.brand_json.name ?? ""} onChange={(e) => updateJson("brand_json", "name", e.target.value)} /></F>
           <F label="Tagline"><Input value={s.brand_json.tagline ?? ""} onChange={(e) => updateJson("brand_json", "tagline", e.target.value)} /></F>
+          
+          <label className="flex items-center gap-3 p-4 border border-border rounded-lg bg-muted/30 cursor-pointer hover:bg-muted/50 transition-colors">
+            <input 
+              type="checkbox" 
+              className="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary"
+              checked={!!s.brand_json.show_title_with_logo} 
+              onChange={(e) => updateJson("brand_json", "show_title_with_logo", e.target.checked)} 
+            />
+            <div className="space-y-0.5">
+              <p className="text-sm font-medium">Show title under logo</p>
+              <p className="text-xs text-muted-foreground">Displays the brand name below the logo in header and footer.</p>
+            </div>
+          </label>
         </TabsContent>
         <TabsContent value="contact" className="space-y-5 max-w-2xl">
           <F label="Email"><Input type="email" value={s.contact_json.email ?? ""} onChange={(e) => updateJson("contact_json", "email", e.target.value)} /></F>

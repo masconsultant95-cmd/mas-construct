@@ -39,14 +39,24 @@ export function Header() {
         scrolled ? "bg-background/90 backdrop-blur-md border-b border-border shadow-sm" : "bg-transparent",
       )}
     >
-      <div className="container-page flex items-center justify-between h-16 md:h-20">
-        <Link to="/" className={cn("flex items-center gap-2 font-extrabold text-xl tracking-tight", overHero ? "text-white" : "text-foreground")}>
-          {settings.logo_url ? (
-            <img src={settings.logo_url} alt={settings.brand_json.name} className="h-8 md:h-10 w-auto" />
-          ) : (
-            <>
+      <div className="container-page flex items-center justify-between h-20 md:h-24">
+        <Link to="/" className={cn("flex flex-col items-start gap-0.5 group", overHero ? "text-white" : "text-foreground")}>
+          {settings.logo_url && (
+            <img 
+              src={settings.logo_url} 
+              alt={settings.brand_json.name} 
+              style={{ height: `${settings.brand_json.logo_height || 40}px` }} 
+              className="w-auto block transition-transform group-hover:scale-105" 
+            />
+          )}
+          
+          {(settings.brand_json.show_title_with_logo || !settings.logo_url) && (
+            <span className={cn(
+              "font-black tracking-tight leading-none",
+              settings.logo_url ? "text-[10px] md:text-xs opacity-80 uppercase mt-1" : "text-xl md:text-2xl"
+            )}>
               {settings.brand_json.name}<span className="text-primary">.</span>
-            </>
+            </span>
           )}
         </Link>
 
