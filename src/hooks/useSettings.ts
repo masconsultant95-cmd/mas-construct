@@ -43,10 +43,11 @@ export function useSettings() {
     (async () => {
       const { data } = await supabase.from("site_settings").select("*").eq("id", 1).maybeSingle();
       if (data) {
+        const brand = typeof data.brand_json === 'object' && data.brand_json !== null ? data.brand_json : {};
         setSettings({
           ...DEFAULT_SETTINGS,
           ...data,
-          brand_json: { ...DEFAULT_SETTINGS.brand_json, ...(data.brand_json as any) },
+          brand_json: { ...DEFAULT_SETTINGS.brand_json, ...(brand as any) },
           contact_json: { ...DEFAULT_SETTINGS.contact_json, ...(data.contact_json as any) },
           social_json: { ...DEFAULT_SETTINGS.social_json, ...(data.social_json as any) },
           seo_json: { ...DEFAULT_SETTINGS.seo_json, ...(data.seo_json as any) },
