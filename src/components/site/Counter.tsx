@@ -8,17 +8,22 @@ interface CounterProps {
 
 export function Counter({ value, duration = 2 }: CounterProps) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, amount: 0.1 });
   const motionValue = useMotionValue(0);
   const springValue = useSpring(motionValue, {
-    damping: 30,
-    stiffness: 100,
+    damping: 40,
+    stiffness: 90,
+    restDelta: 0.001
   });
   const displayValue = useTransform(springValue, (latest) => Math.round(latest));
 
   useEffect(() => {
     if (isInView) {
-      motionValue.set(value);
+      // Small delay to ensure the component is fully visible and ready
+      const timeout = setTimeout(() => {
+        motionValue.set(value);
+      }, 100);
+      return () => clearTimeout(timeout);
     }
   }, [isInView, value, motionValue]);
 

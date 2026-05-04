@@ -198,7 +198,7 @@ export default function Home() {
           {liveStats.map((s) => (
             <div key={s.l}>
               <p className="text-5xl md:text-6xl font-extrabold text-primary">
-                <Counter value={Number(s.v)} />{s.s}
+                <Counter value={Number(s.v) || 0} />{s.s}
               </p>
               <p className="mt-2 text-white/70 text-sm uppercase tracking-widest">{s.l}</p>
             </div>
