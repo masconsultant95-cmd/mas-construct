@@ -40,7 +40,7 @@ export function Header() {
       )}
     >
       <div className="container-page flex items-center justify-between h-20 md:h-24">
-        <Link to="/" className={cn("flex flex-col items-start gap-0.5 group", overHero ? "text-white" : "text-foreground")}>
+        <Link to="/" className={cn("flex flex-col items-center gap-1 group", overHero ? "text-white" : "text-foreground")}>
           {settings.logo_url && (
             <img 
               src={settings.logo_url} 
@@ -52,8 +52,8 @@ export function Header() {
           
           {(settings.brand_json.show_title_with_logo || !settings.logo_url) && (
             <span className={cn(
-              "font-black tracking-tight leading-none",
-              settings.logo_url ? "text-[10px] md:text-xs opacity-80 uppercase mt-1" : "text-xl md:text-2xl"
+              "font-bold tracking-tight leading-none text-center",
+              settings.logo_url ? "text-[11px] md:text-[13px] uppercase tracking-[0.1em] mt-1" : "text-xl md:text-2xl"
             )}>
               {settings.brand_json.name}<span className="text-primary">.</span>
             </span>

@@ -47,8 +47,8 @@ export function Footer() {
   return (
     <footer className="dark-section">
       <div className="container-page py-16 grid gap-10 md:grid-cols-4">
-        <div className="md:col-span-1">
-          <Link to="/" className="flex flex-col items-start gap-1 group">
+        <div className="md:col-span-1 flex flex-col items-center md:items-start">
+          <Link to="/" className="flex flex-col items-center md:items-start gap-1 group text-center md:text-left">
             {settings.logo_url && (
                <img 
                  src={settings.logo_url} 
@@ -60,14 +60,14 @@ export function Footer() {
             
             {(settings.brand_json.show_title_with_logo || !settings.logo_url) && (
               <span className={cn(
-                "font-black tracking-tight leading-none text-white",
-                settings.logo_url ? "text-[10px] uppercase opacity-70 mt-1" : "text-2xl"
+                "font-bold tracking-tight leading-none text-white",
+                settings.logo_url ? "text-[11px] uppercase tracking-wider mt-1 opacity-80" : "text-2xl"
               )}>
                 {settings.brand_json.name}<span className="text-primary">.</span>
               </span>
             )}
           </Link>
-          <p className="mt-4 text-sm text-white/70 leading-relaxed">
+          <p className="mt-4 text-sm text-white/70 leading-relaxed text-center md:text-left">
             {settings.brand_json.tagline || `Engineering excellence since 1999 — delivering pharmaceutical, industrial, logistics, and commercial mega-projects.`}
           </p>
           <div className="flex gap-3 mt-6">
