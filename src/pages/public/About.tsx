@@ -228,7 +228,7 @@ export default function About() {
           <div className="relative z-10">
             <div className="flex flex-col lg:flex-row items-center lg:items-stretch min-h-[600px] lg:min-h-[800px]">
               {/* Left Side: Content & Stats */}
-              <div className="lg:w-1/2 flex items-center justify-end">
+              <div className="lg:w-1/2 flex items-center justify-center">
                 <div className="w-full max-w-2xl px-4 md:px-8 lg:pr-24 py-16 md:py-24">
                   <div className="inline-flex items-center gap-2 mb-6">
                     <div className="w-10 h-[1px] bg-primary" />
