@@ -181,18 +181,26 @@ export default function About() {
                   {[...clients, ...clients].map((c, i) => (
                     <Tooltip key={`${c.id}-${i}`}>
                       <TooltipTrigger asChild>
-                        <div className="w-[180px] h-[100px] flex-shrink-0 flex items-center justify-center group cursor-help">
+                        <Link 
+                          to={`/projects?client=${encodeURIComponent(c.name)}`}
+                          className="w-[180px] h-[100px] flex-shrink-0 flex items-center justify-center group cursor-pointer relative"
+                        >
                           {c.logo ? (
                             <img 
                               src={c.logo} 
                               alt={c.name} 
-                              className="max-w-full max-h-full object-contain filter grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" 
+                              className="max-w-full max-h-full object-contain filter grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 group-hover:scale-110" 
                               loading="lazy" 
                             />
                           ) : (
                             <span className="text-xl font-bold text-muted-foreground/30 group-hover:text-primary transition-colors">{c.name}</span>
                           )}
-                        </div>
+                          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                            <div className="bg-primary/90 text-white text-[10px] font-bold px-2 py-1 rounded shadow-lg translate-y-4 group-hover:translate-y-0 transition-transform">
+                              VIEW PROJECTS
+                            </div>
+                          </div>
+                        </Link>
                       </TooltipTrigger>
                       <TooltipContent className="bg-black text-white border-white/10 px-4 py-3 rounded-xl shadow-2xl">
                         <div className="text-center">
@@ -202,6 +210,9 @@ export default function About() {
                               Partnership since {c.year}
                             </p>
                           )}
+                          <div className="mt-2 pt-2 border-t border-white/10 text-[10px] text-white/50 uppercase tracking-widest font-bold">
+                            Click to see projects
+                          </div>
                         </div>
                       </TooltipContent>
                     </Tooltip>

@@ -29,12 +29,14 @@ export default function ProjectEdit() {
   const isNew = !id || id === "new";
   const [form, setForm] = useState<P>(empty);
   const [cats, setCats] = useState<{ id: string; name: string }[]>([]);
+  const [clients, setClients] = useState<{ id: string; name: string }[]>([]);
   const [loading, setLoading] = useState(!isNew);
   const [saving, setSaving] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
 
   useEffect(() => {
     supabase.from("project_categories").select("id,name").order("name").then(({ data }) => setCats((data ?? []) as any));
+    supabase.from("clients").select("id,name").order("name").then(({ data }) => setClients((data ?? []) as any));
   }, []);
 
   useEffect(() => {
@@ -80,7 +82,19 @@ export default function ProjectEdit() {
           <F label="Title"><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value, slug: isNew ? slugify(e.target.value) : form.slug })} /></F>
           <F label="Slug"><Input value={form.slug} onChange={(e) => setForm({ ...form, slug: slugify(e.target.value) })} className="font-mono"/></F>
           <div className="grid grid-cols-2 gap-4">
-            <F label="Client"><Input value={form.client ?? ""} onChange={(e) => setForm({ ...form, client: e.target.value })} /></F>
+            <F label="Client">
+              <Select value={form.client || "none"} onValueChange={(v) => setForm({ ...form, client: v === "none" ? null : v })}>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Select client..." />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">None</SelectItem>
+                  {clients.map((c) => (
+                    <SelectItem key={c.id} value={c.name}>{c.name}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </F>
             <F label="Location"><Input value={form.location ?? ""} onChange={(e) => setForm({ ...form, location: e.target.value })} /></F>
             <F label="Year"><Input type="number" value={form.year ?? ""} onChange={(e) => setForm({ ...form, year: e.target.value ? +e.target.value : null })} /></F>
             <F label="Status"><Input value={form.status ?? ""} onChange={(e) => setForm({ ...form, status: e.target.value })} placeholder="completed / ongoing"/></F>

@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 export default function Projects() {
   const [params, setParams] = useSearchParams();
   const activeCategory = params.get("category") || "all";
+  const activeClient = params.get("client") || "all";
   const [projects, setProjects] = useState<any[] | null>(null);
   const [categories, setCategories] = useState<any[]>([]);
 
@@ -25,9 +26,12 @@ export default function Projects() {
 
   const filtered = useMemo(() => {
     if (!projects) return null;
-    if (activeCategory === "all") return projects;
-    return projects.filter((p) => p.project_categories?.slug === activeCategory);
-  }, [projects, activeCategory]);
+    return projects.filter((p) => {
+      const matchesCat = activeCategory === "all" || p.project_categories?.slug === activeCategory;
+      const matchesClient = activeClient === "all" || p.client === activeClient;
+      return matchesCat && matchesClient;
+    });
+  }, [projects, activeCategory, activeClient]);
 
   return (
     <>
@@ -36,9 +40,13 @@ export default function Projects() {
       <section className="section-padding">
         <div className="container-page">
           {/* Filters */}
-          <div className="flex flex-wrap gap-2 mb-10">
+          <div className="flex flex-wrap gap-2 mb-6">
             <button
-              onClick={() => setParams({})}
+              onClick={() => {
+                const newParams = new URLSearchParams(params);
+                newParams.delete("category");
+                setParams(newParams);
+              }}
               className={cn("px-4 py-2 text-sm font-semibold transition-colors border", activeCategory === "all" ? "bg-foreground text-background border-foreground" : "bg-background border-border hover:border-foreground")}
             >
               All Projects
@@ -46,13 +54,34 @@ export default function Projects() {
             {categories.map((c) => (
               <button
                 key={c.id}
-                onClick={() => setParams({ category: c.slug })}
+                onClick={() => {
+                  const newParams = new URLSearchParams(params);
+                  newParams.set("category", c.slug);
+                  setParams(newParams);
+                }}
                 className={cn("px-4 py-2 text-sm font-semibold transition-colors border", activeCategory === c.slug ? "bg-foreground text-background border-foreground" : "bg-background border-border hover:border-foreground")}
               >
                 {c.name}
               </button>
             ))}
           </div>
+
+          {activeClient !== "all" && (
+            <div className="flex items-center gap-2 mb-10 p-3 bg-muted rounded-sm w-fit border border-border/50">
+              <span className="text-sm font-medium text-muted-foreground italic">Filtering by client:</span>
+              <span className="text-sm font-bold">{activeClient}</span>
+              <button 
+                onClick={() => {
+                  const newParams = new URLSearchParams(params);
+                  newParams.delete("client");
+                  setParams(newParams);
+                }}
+                className="ml-2 text-xs font-bold text-primary hover:underline"
+              >
+                Clear filter
+              </button>
+            </div>
+          )}
 
           {filtered === null ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
