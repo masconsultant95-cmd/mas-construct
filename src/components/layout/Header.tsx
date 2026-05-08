@@ -11,7 +11,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  const overHero = pathname === "/" && !scrolled;
+  const overHero = !scrolled;
 
   const NAV = [
     { to: "/", label: "Home" },
@@ -36,7 +36,9 @@ export function Header() {
     <header
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled ? "bg-background/90 backdrop-blur-md border-b border-border shadow-sm" : "bg-transparent",
+        scrolled 
+          ? "bg-background/90 backdrop-blur-md border-b border-border shadow-sm" 
+          : "bg-gradient-to-b from-black/50 via-black/20 to-transparent",
       )}
     >
       <div className="container-page flex items-center justify-between h-20 md:h-24">
