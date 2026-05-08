@@ -225,45 +225,47 @@ export default function About() {
           {/* Subtle Grid Pattern Overlay */}
           <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
           
-          <div className="container-page relative z-10">
-            <div className="flex flex-col lg:flex-row gap-16 items-center">
+          <div className="relative z-10">
+            <div className="flex flex-col lg:flex-row items-stretch">
               {/* Left Side: Content & Stats */}
-              <div className="lg:w-1/3 text-left">
-                <div className="inline-flex items-center gap-2 mb-6">
-                  <div className="w-10 h-[1px] bg-primary" />
-                  <span className="eyebrow !mb-0 text-primary">Global Presence</span>
-                </div>
-                <h2 className="section-title text-white mb-8">Engineering excellence across borders.</h2>
-                <p className="text-white/60 mb-12 text-lg leading-relaxed">
-                  MAS Industrial serves as a global partner for mega-infrastructure projects, 
-                  bringing technical precision to diverse markets across the Middle East, Africa, and beyond.
-                </p>
-                
-                <div className="grid grid-cols-2 gap-8 p-8 bg-white/[0.02] border border-white/10 rounded-2xl backdrop-blur-sm">
-                  <div>
-                    <p className="text-4xl font-black text-primary mb-1">
-                      <Counter value={countries.length} />
-                    </p>
-                    <p className="text-[10px] uppercase tracking-widest text-white/40 font-bold">Active Markets</p>
+              <div className="lg:w-1/2 flex justify-end">
+                <div className="w-full max-w-2xl px-4 md:px-8 lg:pr-16 py-16 md:py-24">
+                  <div className="inline-flex items-center gap-2 mb-6">
+                    <div className="w-10 h-[1px] bg-primary" />
+                    <span className="eyebrow !mb-0 text-primary">Global Presence</span>
                   </div>
-                  <div>
-                    <p className="text-4xl font-black text-primary mb-1">
-                      <Counter value={countries.reduce((sum, c) => sum + (c.projects_count || 0), 0)} />
-                    </p>
-                    <p className="text-[10px] uppercase tracking-widest text-white/40 font-bold">Total Projects</p>
+                  <h2 className="section-title text-white mb-8">Engineering excellence across borders.</h2>
+                  <p className="text-white/60 mb-12 text-lg leading-relaxed max-w-xl">
+                    MAS Industrial serves as a global partner for mega-infrastructure projects, 
+                    bringing technical precision to diverse markets across the Middle East, Africa, and beyond.
+                  </p>
+                  
+                  <div className="grid grid-cols-2 gap-8 p-8 bg-white/[0.02] border border-white/10 rounded-2xl backdrop-blur-sm max-w-lg">
+                    <div>
+                      <p className="text-4xl font-black text-primary mb-1">
+                        <Counter value={countries.length} />
+                      </p>
+                      <p className="text-[10px] uppercase tracking-widest text-white/40 font-bold">Active Markets</p>
+                    </div>
+                    <div>
+                      <p className="text-4xl font-black text-primary mb-1">
+                        <Counter value={countries.reduce((sum, c) => sum + (c.projects_count || 0), 0)} />
+                      </p>
+                      <p className="text-[10px] uppercase tracking-widest text-white/40 font-bold">Total Projects</p>
+                    </div>
                   </div>
-                </div>
 
-                <div className="mt-12 flex items-center gap-4 group cursor-pointer">
-                  <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:border-primary/50 transition-colors">
-                    <div className="w-2 h-2 rounded-full bg-primary animate-ping" />
+                  <div className="mt-12 flex items-center gap-4 group cursor-pointer">
+                    <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:border-primary/50 transition-colors">
+                      <div className="w-2 h-2 rounded-full bg-primary animate-ping" />
+                    </div>
+                    <span className="text-sm font-bold text-white/70 group-hover:text-white transition-colors">Live project tracking active</span>
                   </div>
-                  <span className="text-sm font-bold text-white/70 group-hover:text-white transition-colors">Live project tracking active</span>
                 </div>
               </div>
 
-              {/* Right Side: Professional Map */}
-              <div className="lg:w-2/3 w-full relative min-h-[500px]">
+              {/* Right Side: Professional Map (Full width of half screen) */}
+              <div className="lg:w-1/2 w-full relative min-h-[500px] lg:min-h-0 bg-white/[0.01]">
                 <WorldMap countries={countries} />
                 
                 {/* Floating Map Labels */}
