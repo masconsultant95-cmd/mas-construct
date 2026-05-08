@@ -5,7 +5,7 @@ import { DataTable } from "@/components/admin/DataTable";
 import { ConfirmDelete } from "@/components/admin/ConfirmDelete";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Trash2, Download, Search, Filter, RotateCcw } from "lucide-react";
+import { Trash2, Download, Search, Filter, RotateCcw, Pencil, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -142,8 +142,10 @@ export default function Newsletter() {
         ]}
         actions={(r) => (
           <div className="flex gap-1">
-            <Button size="sm" variant="ghost" onClick={() => setEditRow(r)}>Edit</Button>
-            <Button size="sm" variant="ghost" onClick={() => setDeleteId(r.id)} className="text-destructive hover:text-destructive hover:bg-destructive/10">
+            <Button size="sm" variant="ghost" onClick={() => setEditRow(r)} title="Edit Subscriber">
+              <Pencil size={14}/>
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => setDeleteId(r.id)} className="text-destructive hover:text-destructive hover:bg-destructive/10" title="Delete Subscriber">
               <Trash2 size={14}/>
             </Button>
           </div>
