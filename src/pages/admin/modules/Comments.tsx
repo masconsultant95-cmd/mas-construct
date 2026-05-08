@@ -13,18 +13,18 @@ import { format } from "date-fns";
 type C = { id: string; name: string; email: string; body: string; status: string; created_at: string; post_id: string };
 
 export default function Comments() {
-  const [rows, setRows] = useState<C[]>([]);
+  const [rows, setRows] = useState<(C & { posts: { title: string } | null })[]>([]);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<"pending" | "approved" | "all">("pending");
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
   const load = async () => {
     setLoading(true);
-    let q = supabase.from("comments").select("*").order("created_at", { ascending: false });
+    let q = supabase.from("comments").select("*, posts(title)").order("created_at", { ascending: false });
     if (tab !== "all") q = q.eq("status", tab);
     const { data, error } = await q;
     if (error) toast.error(error.message);
-    setRows((data ?? []) as C[]); setLoading(false);
+    setRows((data ?? []) as any); setLoading(false);
   };
   useEffect(() => { load(); /* eslint-disable-next-line */ }, [tab]);
 
@@ -55,6 +55,7 @@ export default function Comments() {
         rows={rows} loading={loading} empty="No comments here."
         columns={[
           { key: "name", header: "Author", render: (r) => <div><div className="font-medium">{r.name}</div><div className="text-xs text-muted-foreground">{r.email}</div></div> },
+          { key: "post", header: "Blog Post", render: (r) => <div className="text-sm font-medium text-primary truncate max-w-[200px]">{r.posts?.title || "—"}</div> },
           { key: "body", header: "Comment", render: (r) => <div className="text-sm line-clamp-2 max-w-md">{r.body}</div> },
           { key: "status", header: "Status", className: "w-28", render: (r) => <Badge variant={r.status === "approved" ? "default" : "outline"}>{r.status}</Badge> },
           { key: "created_at", header: "Date", className: "w-32 text-xs text-muted-foreground", render: (r) => format(new Date(r.created_at), "MMM d, yyyy") },

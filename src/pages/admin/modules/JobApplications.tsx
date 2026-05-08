@@ -83,11 +83,33 @@ export default function JobApplications() {
     }
   };
 
+  const [searchTerm, setSearchTerm] = useState("");
+  const filteredRows = rows.filter(r => r.email.toLowerCase().includes(searchTerm.toLowerCase()));
+
   return (
     <>
       <AdminPageHeader title="Job Applications" description={`${rows.length} total`} />
+      
+      <div className="mb-6 flex items-center gap-4 bg-white p-4 rounded-xl border border-border shadow-sm">
+        <div className="flex-1 max-w-sm">
+          <label className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground mb-1.5 block">Search by Email</label>
+          <input 
+            type="text" 
+            placeholder="Search email address..." 
+            className="w-full h-10 px-4 rounded-lg border border-border focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
+        {searchTerm && (
+          <div className="pt-5">
+            <Button variant="ghost" size="sm" onClick={() => setSearchTerm("")}>Clear</Button>
+          </div>
+        )}
+      </div>
+
       <DataTable
-        rows={rows} loading={loading} empty="No applications yet."
+        rows={filteredRows} loading={loading} empty="No applications found."
         columns={[
           { key: "name", header: "Applicant", render: (r) => <div><div className="font-medium">{r.name}</div><div className="text-xs text-muted-foreground">{r.email}</div></div> },
           { key: "job", header: "Job", render: (r) => <span className="text-sm">{jobs[r.job_id] ?? "—"}</span> },

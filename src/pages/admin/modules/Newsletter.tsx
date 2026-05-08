@@ -24,6 +24,12 @@ export default function Newsletter() {
   };
   useEffect(() => { load(); }, []);
 
+  const toggleStatus = async (id: string, confirmed: boolean) => {
+    const { error } = await supabase.from("newsletter_subs").update({ confirmed: !confirmed }).eq("id", id);
+    if (error) return toast.error(error.message);
+    toast.success("Status updated"); load();
+  };
+
   const remove = async () => {
     if (!deleteId) return;
     const { error } = await supabase.from("newsletter_subs").delete().eq("id", deleteId);
@@ -50,7 +56,19 @@ export default function Newsletter() {
           { key: "confirmed", header: "Status", className: "w-32", render: (r) => <Badge variant={r.confirmed ? "default" : "outline"}>{r.confirmed ? "Confirmed" : "Pending"}</Badge> },
           { key: "created_at", header: "Subscribed", className: "w-40 text-xs text-muted-foreground", render: (r) => format(new Date(r.created_at), "MMM d, yyyy") },
         ]}
-        actions={(r) => <Button size="sm" variant="ghost" onClick={() => setDeleteId(r.id)}><Trash2 size={14}/></Button>}
+        actions={(r) => (
+          <div className="flex gap-1">
+            <Button 
+              size="sm" 
+              variant="ghost" 
+              className={r.confirmed ? "text-amber-600" : "text-emerald-600"}
+              onClick={() => toggleStatus(r.id, r.confirmed)}
+            >
+              {r.confirmed ? "Set Pending" : "Confirm"}
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => setDeleteId(r.id)}><Trash2 size={14}/></Button>
+          </div>
+        )}
       />
       <ConfirmDelete open={!!deleteId} onOpenChange={(v) => !v && setDeleteId(null)} onConfirm={remove} title="Remove subscriber?" />
     </>
