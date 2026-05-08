@@ -167,18 +167,23 @@ export default function About() {
               <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-white to-transparent z-10" />
               
               <TooltipProvider delayDuration={100}>
-                <motion.div 
-                  className="flex gap-16 w-max items-center py-8"
-                  animate={isPaused ? { x: undefined } : { x: ["0%", "-50%"] }}
-                  transition={{ 
-                    duration: 30, 
-                    ease: "linear", 
-                    repeat: Infinity 
-                  }}
-                  onMouseEnter={() => setIsPaused(true)}
-                  onMouseLeave={() => setIsPaused(false)}
-                >
-                  {[...clients, ...clients].map((c, i) => (
+                <style>{`
+                  @keyframes logo-slide {
+                    from { transform: translateX(0); }
+                    to { transform: translateX(-50%); }
+                  }
+                  .logo-slider-track {
+                    display: flex;
+                    gap: 4rem;
+                    width: max-content;
+                    animation: logo-slide 40s linear infinite;
+                  }
+                  .logo-slider-track:hover {
+                    animation-play-state: paused;
+                  }
+                `}</style>
+                <div className="logo-slider-track py-8">
+                  {[...clients, ...clients, ...clients].map((c, i) => (
                     <Tooltip key={`${c.id}-${i}`}>
                       <TooltipTrigger asChild>
                         <Link 
@@ -212,7 +217,7 @@ export default function About() {
                       </TooltipContent>
                     </Tooltip>
                   ))}
-                </motion.div>
+                </div>
               </TooltipProvider>
             </div>
           </div>
