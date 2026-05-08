@@ -263,10 +263,8 @@ export default function About() {
               </div>
 
               {/* Right Side: Professional Map */}
-              <div className="lg:w-2/3 w-full relative">
-                <div className="bg-gradient-to-b from-white/[0.02] to-transparent p-4 rounded-[2rem] border border-white/5">
-                  <WorldMap countries={countries} />
-                </div>
+              <div className="lg:w-2/3 w-full relative min-h-[500px]">
+                <WorldMap countries={countries} />
                 
                 {/* Floating Map Labels */}
                 <div className="absolute top-8 left-8 p-4 bg-black/40 backdrop-blur-md border border-white/10 rounded-xl hidden md:block">
