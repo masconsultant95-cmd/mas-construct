@@ -84,14 +84,20 @@ export default function JobApplications() {
   };
 
   const [searchTerm, setSearchTerm] = useState("");
-  const filteredRows = rows.filter(r => r.email.toLowerCase().includes(searchTerm.toLowerCase()));
+  const [statusFilter, setStatusFilter] = useState<string>("all");
+  
+  const filteredRows = rows.filter(r => {
+    const matchesSearch = r.email.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesStatus = statusFilter === "all" || r.status === statusFilter;
+    return matchesSearch && matchesStatus;
+  });
 
   return (
     <>
       <AdminPageHeader title="Job Applications" description={`${rows.length} total`} />
       
-      <div className="mb-6 flex items-center gap-4 bg-white p-4 rounded-xl border border-border shadow-sm">
-        <div className="flex-1 max-w-sm">
+      <div className="mb-6 flex flex-wrap items-end gap-4 bg-white p-4 rounded-xl border border-border shadow-sm">
+        <div className="flex-1 min-w-[200px]">
           <label className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground mb-1.5 block">Search by Email</label>
           <input 
             type="text" 
@@ -101,11 +107,21 @@ export default function JobApplications() {
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        {searchTerm && (
-          <div className="pt-5">
-            <Button variant="ghost" size="sm" onClick={() => setSearchTerm("")}>Clear</Button>
-          </div>
-        )}
+        
+        <div className="w-40">
+          <label className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground mb-1.5 block">Filter by Status</label>
+          <Select value={statusFilter} onValueChange={setStatusFilter}>
+            <SelectTrigger className="h-10 bg-white"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Status</SelectItem>
+              {STATUSES.map(s => <SelectItem key={s} value={s} className="capitalize">{s}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        </div>
+
+        {searchTerm !== "" || statusFilter !== "all" ? (
+          <Button variant="ghost" size="sm" onClick={() => { setSearchTerm(""); setStatusFilter("all"); }}>Reset</Button>
+        ) : null}
       </div>
 
       <DataTable
