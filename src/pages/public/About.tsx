@@ -183,7 +183,7 @@ export default function About() {
                       <TooltipTrigger asChild>
                         <Link 
                           to={`/projects?client=${encodeURIComponent(c.name)}`}
-                          className="w-[180px] h-[100px] flex-shrink-0 flex items-center justify-center group cursor-pointer relative border border-transparent hover:border-primary/30 hover:bg-primary/5 transition-all duration-300 rounded-sm"
+                          className="w-[180px] h-[100px] flex-shrink-0 flex items-center justify-center group cursor-pointer relative transition-all duration-300"
                         >
                           {c.logo ? (
                             <img 
