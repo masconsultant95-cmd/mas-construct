@@ -29,7 +29,7 @@ export function WorldMap({ countries }: WorldMapProps) {
   const mappable = countries.filter((c) => c.lat != null && c.lng != null);
 
   return (
-    <div className="relative w-full aspect-[2/1] bg-transparent group/map">
+    <div className="relative w-full h-full bg-transparent group/map min-h-[500px]">
       <style>{`
         .map-container .rsm-geography:focus {
           outline: none;

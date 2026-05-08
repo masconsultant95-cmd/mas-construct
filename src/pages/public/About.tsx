@@ -226,10 +226,10 @@ export default function About() {
           <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
           
           <div className="relative z-10">
-            <div className="flex flex-col lg:flex-row items-stretch">
+            <div className="flex flex-col lg:flex-row items-center lg:items-stretch min-h-[600px] lg:min-h-[800px]">
               {/* Left Side: Content & Stats */}
-              <div className="lg:w-1/2 flex justify-end">
-                <div className="w-full max-w-2xl px-4 md:px-8 lg:pr-16 py-16 md:py-24">
+              <div className="lg:w-1/2 flex items-center justify-end">
+                <div className="w-full max-w-2xl px-4 md:px-8 lg:pr-24 py-16 md:py-24">
                   <div className="inline-flex items-center gap-2 mb-6">
                     <div className="w-10 h-[1px] bg-primary" />
                     <span className="eyebrow !mb-0 text-primary">Global Presence</span>
@@ -265,7 +265,7 @@ export default function About() {
               </div>
 
               {/* Right Side: Professional Map (Full width of half screen) */}
-              <div className="lg:w-1/2 w-full relative min-h-[500px] lg:min-h-0 bg-white/[0.01]">
+              <div className="lg:w-1/2 w-full relative min-h-[500px] lg:min-h-0 bg-[#0a0a0a]">
                 <WorldMap countries={countries} />
                 
                 {/* Floating Map Labels */}
